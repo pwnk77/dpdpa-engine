@@ -1,0 +1,12 @@
+Everything TMT's DPDPA Playbook
+Copyright (C) 2026 Siddharth Aiyar (Everything TMT, https://everything-tmt.in)
+
+The software in this repository is licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+The rule library (library/), the sector rule imports (data-import/) and the playbook and guide text are
+licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (see LICENSE-CONTENT.txt).
+
+Under section 7(b) of the AGPL, anyone who conveys or offers this software, modified or not, must keep this
+notice and the "Built by Siddharth Aiyar · Everything TMT" credit shown in the app's sidebar.
+
+This tool is not legal advice. Its rule library can be incomplete or out of date; check rules against their
+source before relying on a result.

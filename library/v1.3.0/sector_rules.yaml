@@ -1,0 +1,2877 @@
+# Sector rules, imported from the Sector Rules Intake sheet on 2026-12-02
+# Do not edit by hand: change the sheet, export the Rules tab as CSV and run the importer again.
+- id: RBI001
+  regulator: RBI
+  requirement: All system providers shall ensure that the entire data relating to payment systems operated by them are stored in a system only in India. This data should include the full end-to-end transaction details / information collected / carried / processed as part of the message / payment instruction. For the foreign leg of the transaction, if any, the data can also be stored in the foreign country, if required.
+  applies_to: all Payment System providers authorised / approved by the Reserve Bank of India (RBI) to set up and operate a payment system in India under the Payment and Settlement Systems Act, 2007. Banks function as operators of a payment system or as participant in a payment system. They are participants in (i) payment systems operated by RBI viz., RTGS and NEFT, (ii) systems operated by CCIL and NPCI, and (iii) in card schemes. The directions are, therefore, applicable to all banks operating in India. The directions are also applicable in respect of the transactions through system participants, service providers, intermediaries, payment gateways, third party vendors and other entities (by whatever name referred to) in the payments ecosystem, who are retained or engaged by the authorised / approved entities for providing payment services.
+  data_covered: end-to-end transaction details and information pertaining to payment or settlement transaction that is gathered / transmitted / processed as part of a payment message / instruction. This may, interalia, include - Customer data (Name, Mobile Number, email, Aadhaar Number, PAN number, etc. as applicable); Payment sensitive data (customer and beneficiary account details); Payment Credentials (OTP, PIN, Passwords, etc.); and, Transaction data (originating & destination system information, transaction reference, timestamp, amount, etc.).
+  tested_at: system
+  instrument: circular DPSS.CO.OD.No 2785/06.08.005/2017-18 dated April 06, 2018 on ‘Storage of Payment System Data’
+  test: "If company falls within scope of PSO / bank, ensure that ANY data re: payments is stored in servers inside India. Test by checking if any foreign servers hold this data"
+  evidence: ""
+  relationship: stricter
+  dpdpa_obligation: OB-13
+  status: in_force
+  storage_scope: backups
+  overlays:
+    - payments
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_payment_system
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+- id: RBI002
+  regulator: RBI
+  requirement: |-
+    REs are required to adopt a risk-based approach to periodic KYC updation, ensuring that information collected under CDD remains up-to-date and relevant. KYC updation is required at least once every two years for high-risk customers, once every eight years for medium-risk customers and once every ten years for low-risk customers, from the date of account opening or the last KYC updation, as applicable. The RE is also required to maintain a documented periodic updation policy, approved by the Board of Directors or a delegated Board committee.
+
+    In cases where there is no change in the customer's KYC information, the RE is required to obtain a self-declaration confirming the same through permitted channels, including the customer's registered email address or mobile number, ATMs, digital channels or letter. Where only the customer's address has changed, the RE is required to obtain a self-declaration of the new address and undertake positive confirmation of the declared address within two months. The RE may additionally require address proof in the form of an OVD, deemed OVD or equivalent e-document, provided such requirement is stipulated in its internal KYC policy.
+
+    REs are also required to ensure that customer KYC records are appropriately updated following the updation process and, where applicable, intimate customers once such updation is completed. In the case of low-risk individual customers whose KYC updation has fallen due, REs are required to continue allowing transactions, ensure updation within the prescribed extended period and subject such accounts to regular monitoring. NOTE: consent of customer needed for authentication through OTP
+  applies_to: All registered entities under RBI
+  data_covered: |-
+    Aadhaar data: Aadhaar number, proof of possession of Aadhaar, Aadhaar-related identity information available through the CIDR, and Aadhaar authentication data, where applicable.
+
+
+
+    Identity and address data: Identity and address particulars contained in an OVD, deemed OVD or equivalent e-document, including current address details furnished through self-declaration.
+
+
+
+    KYC records: KYC Identifier and information retrieved from the Central KYC Records Registry (CKYCR), with the customer's explicit consent.
+
+
+    PAN-related data: Permanent Account Number (PAN), equivalent e-document thereof or Form No. 60.
+
+
+
+    Photographic data: Recent photograph or live photograph of the customer, as applicable.
+
+
+
+    Biometric data: Biometric information used for e-KYC authentication, including Aadhaar-based biometric or face authentication, where applicable.
+
+
+
+    Digital verification data: Digital signatures contained in equivalent e-documents and verification-related information generated or obtained during digital KYC.
+
+
+
+    Financial and business-related data: Information and documents relating to the customer's financial status and the nature of their business, as required by the RE.
+
+
+
+    Exception-handling data: In cases where the prescribed exception to e-KYC authentication is invoked, details of the grounds for granting the exception, customer details, the name of the designated official authorising the exception and any additional relevant particulars recorded in the centralised exception database.
+  tested_at: entity
+  instrument: RBI KYC Direction 2016
+  test: ""
+  evidence: ""
+  relationship: stricter
+  dpdpa_obligation: OB-05
+  status: in_force
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: s. 7(a) (playbook default); consent for any other use
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_aifi
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_account_aggregator
+    - rbi_credit_information_company
+    - rbi_payment_system
+- id: RBI003
+  regulator: RBI
+  requirement: |-
+    REs are required to retain personal data contained in customer identification records, including identity and address details, updated identification data, account files, business correspondence and the results of any analysis undertaken, for at least five years after the termination of the business relationship. The RE must also retain personal data contained in transaction records, including information relating to domestic and international transactions, for at least five years from the date of the transaction. From a DPDP compliance perspective, the assessment should examine whether the RE has a documented retention framework that identifies the applicable statutory retention periods for each category of personal data, restricts retention to the period required under applicable law and provides for secure disposal once the retention obligation ceases, subject to any other applicable legal or regulatory requirement.
+
+    REs are required to ensure that customer identification records and transaction-related personal data are made available promptly to competent authorities upon request. They must maintain transaction records in a manner that enables the reconstruction of individual transactions, including the nature of the transaction, the amount and currency involved, the date of the transaction and the parties to the transaction. The assessment should accordingly examine whether the RE has appropriate access controls, retrieval mechanisms and disclosure procedures governing the provision of personal data to competent authorities, ensuring that such access and disclosures are restricted to authorised personnel and undertaken in accordance with applicable legal requirements.
+
+    Further, REs are required to establish systems for the proper maintenance and preservation of customer account information and personal data, ensuring that such records can be retrieved easily and promptly when required or requested by competent authorities. Such records may be maintained in physical or electronic form. From a DPDP compliance perspective, the assessment should examine the security, integrity, accessibility and confidentiality of stored personal data, including safeguards against unauthorised access, alteration, disclosure or loss, as well as whether records maintained in physical and electronic formats are subject to appropriate access restrictions and retention controls.
+
+    In respect of non-profit organisation (NPO) customers, REs are required to ensure that the details of such customers are registered on the DARPAN Portal of NITI Aayog and, where registration has not already been undertaken, register such details. The RE must preserve the registration records for five years after the termination of the business relationship or closure of the account, whichever occurs later. From a DPDP compliance perspective, the assessment should examine the categories of personal data collected and submitted during such registration, the purpose and necessity of such collection and disclosure, the access controls governing the registration records and the retention and disposal mechanisms applicable to such data.
+  applies_to: All registered entities under RBI
+  data_covered: |-
+    Aadhaar data: Aadhaar number, proof of possession of Aadhaar, Aadhaar-related identity information available through the CIDR, and Aadhaar authentication data, where applicable.
+
+
+
+    Identity and address data: Identity and address particulars contained in an OVD, deemed OVD or equivalent e-document, including current address details furnished through self-declaration.
+
+
+
+    KYC records: KYC Identifier and information retrieved from the Central KYC Records Registry (CKYCR), with the customer's explicit consent.
+
+
+    PAN-related data: Permanent Account Number (PAN), equivalent e-document thereof or Form No. 60.
+
+
+
+    Photographic data: Recent photograph or live photograph of the customer, as applicable.
+
+
+
+    Biometric data: Biometric information used for e-KYC authentication, including Aadhaar-based biometric or face authentication, where applicable.
+
+
+
+    Digital verification data: Digital signatures contained in equivalent e-documents and verification-related information generated or obtained during digital KYC.
+
+
+
+    Financial and business-related data: Information and documents relating to the customer's financial status and the nature of their business, as required by the RE.
+
+
+
+    Exception-handling data: In cases where the prescribed exception to e-KYC authentication is invoked, details of the grounds for granting the exception, customer details, the name of the designated official authorising the exception and any additional relevant particulars recorded in the centralised exception database.
+  tested_at: entity
+  instrument: RBI KYC Direction 2016
+  test: Check set retention periods
+  evidence: ""
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection (retention rests on s. 8(7))
+  retention:
+    kind: min
+    text: min 5 years | end of business relationship (ID records); date of transaction (transaction records); later of relationship end or account closure (NPO DARPAN records)
+    trigger: end of business relationship (ID records); date of transaction (transaction records); later of relationship end or account closure (NPO DARPAN records)
+    period:
+      amount: 5
+      unit: years
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_aifi
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_account_aggregator
+    - rbi_credit_information_company
+    - rbi_payment_system
+- id: RBI004
+  regulator: RBI
+  requirement: Collection by a digital lending app must be need-based, with the borrower's prior explicit consent and an audit trail. Apps must not access files and media, contacts, call logs or telephony; camera, microphone and location may be accessed once, with explicit consent, only for onboarding or KYC.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Device data (contacts, call logs, files, media, location, camera, microphone) and borrower data collected through the app
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 13(1); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 13(1)
+  test: Inspect the app's Android/iOS permission manifest and runtime prompts; walk through onboarding; confirm consent records carry an audit trail.
+  evidence: App permission manifest; screenshots of runtime prompts; consent logs with timestamps
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  new_data_category: Device permissions data
+  storage_scope: none
+  ambiguity: Whether SDKs embedded in the app (analytics, fraud) count as the app accessing restricted resources.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent (explicit consent required by the direction)
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI005
+  regulator: RBI
+  requirement: Borrowers must be able to give or refuse consent for specific data uses, restrict disclosure to third parties, control retention, revoke consent, and have the bank or LSP delete the data.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: All borrower personal data collected through digital lending
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 13(2); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 13(2)
+  test: Check the app and website for granular consent toggles, a revocation flow and a deletion request route; test a revocation end to end, including at the LSP.
+  evidence: Consent preference screens; revocation and deletion request logs; LSP confirmation of deletion
+  relationship: stricter
+  dpdpa_obligation: OB-03
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Deletion on request conflicts with KYC and credit-reporting retention; the direction does not say which prevails.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI006
+  regulator: RBI
+  requirement: The purpose for which consent is sought must be disclosed at each stage of the borrower's interaction.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Borrower personal data
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 13(3); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 13(3)
+  test: Walk through every screen that collects data and confirm the purpose is shown at that point, not only in the privacy policy.
+  evidence: Screen recordings of the journey; notice text by screen
+  relationship: stricter
+  dpdpa_obligation: OB-01
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI007
+  regulator: RBI
+  requirement: Explicit borrower consent is needed before personal information is shared with any third party, unless law or regulation requires the sharing.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Borrower personal data shared outward
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 13(4); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 13(4)
+  test: List every outbound flow (types 3a, 3b) from the lending activity; for each, find either an explicit consent record or the law requiring the disclosure.
+  evidence: Data Flow Register outbound flows; consent records; legal basis memo for statutory disclosures
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether disclosure to a processor (e.g. cloud host) is 'sharing with a third party' needing consent.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent; s. 7(d) for statutory disclosures to the State
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI008
+  regulator: RBI
+  requirement: LSPs may store only basic minimal borrower data (name, address, contact details) needed for their role; the lender stays responsible for privacy and security of all borrower data.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Borrower personal data held by LSPs
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 14(1); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 14(1)
+  test: Map what each LSP stores; compare against the minimal set; check the bank–LSP agreement restricts storage.
+  evidence: LSP data inventory; bank–LSP agreement clauses
+  relationship: stricter
+  dpdpa_obligation: OB-12
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: primary
+  ambiguity: Whether LSP backups and logs count as storing personal information.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI009
+  regulator: RBI
+  requirement: "The lender and LSP must have and publish a policy on storage of customer data: what is stored, for how long, use restrictions, destruction protocol and breach handling."
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Borrower personal data
+  tested_at: entity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 14(2); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 14(2)
+  test: Check the published storage policy on the website and app for each required element.
+  evidence: Published data storage policy (website and DLA)
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  retention:
+    kind: policy
+    text: policy | no fixed period; storage policy must state how long and the destruction protocol
+    trigger: no fixed period; storage policy must state how long and the destruction protocol
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI010
+  regulator: RBI
+  requirement: Lenders and LSPs must not collect or store biometric data unless a statute allows it.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Biometric data
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 14(3); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 14(3)
+  test: Search the register for biometric data in lending flows; where found, identify the statute permitting it (e.g. Aadhaar authentication).
+  evidence: Data Flow Register extract; legal basis for any biometric processing
+  relationship: stricter
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether face-match liveness checks during video KYC count as biometric data.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: None available unless a statute permits
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI011
+  regulator: RBI
+  requirement: All digital lending data must be stored only on servers in India. Data processed outside India must be deleted there and brought back within 24 hours of processing.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: All data collected through digital lending
+  tested_at: system
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 14(4); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 14(4)
+  test: Check hosting region for every system in the lending activity, including LSP systems and SaaS tools; for any foreign processing, check deletion logs for the 24-hour rule.
+  evidence: Cloud region configuration per system; LSP hosting attestations; deletion logs
+  relationship: stricter
+  dpdpa_obligation: OB-13
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: backups
+  ambiguity: Whether foreign support staff viewing data remotely counts as processing outside India.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  retention:
+    kind: max
+    text: max 24 hours | data processed outside India to be deleted there and brought back after processing
+    trigger: data processed outside India to be deleted there and brought back after processing
+    period:
+      amount: 24
+      unit: hours
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI012
+  regulator: RBI
+  requirement: Lender and LSPs must publish a comprehensive privacy policy that complies with law, including the details of third parties allowed to collect personal information through the app.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Borrower personal data
+  tested_at: entity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), paras 9(3), 9(4)(v), 15; RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), paras 9 and 15
+  test: Read the published privacy policy against DPDP notice elements and the list of third parties collecting via the app.
+  evidence: Published privacy policy; list of third-party SDKs and collectors
+  relationship: same
+  dpdpa_obligation: OB-01
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI013
+  regulator: RBI
+  requirement: Lenders must collect the borrower's economic profile (at least age, occupation and income) before lending and keep it on record for audit.
+  applies_to: Banks and NBFCs doing digital lending
+  data_covered: Age, occupation, income
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 8(1); RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 8(1)
+  test: Confirm the onboarding form collects these fields, the notice covers creditworthiness assessment as a purpose, and records are retained.
+  evidence: Onboarding form; notice text; loan file sample
+  relationship: stricter
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: s. 7(a) (playbook default)
+  retention:
+    kind: min
+    text: min | no fixed period; keep on record for audit
+    trigger: no fixed period; keep on record for audit
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI014
+  regulator: RBI
+  requirement: Lenders and LSPs that interface with borrowers must designate nodal grievance officers, display their contact details on websites, apps and the Key Fact Statement, and allow complaints through the app.
+  applies_to: Banks and NBFCs doing digital lending, and the lending service providers (LSPs) and digital lending apps (DLAs) they engage
+  data_covered: Borrower complaints
+  tested_at: entity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 12; RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 12
+  test: Check the website, app and KFS for grievance officer details and an in-app complaint route.
+  evidence: Screenshots; KFS template
+  relationship: same
+  dpdpa_obligation: OB-10
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether one officer can serve both RBI and DPDP grievance duties.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI015
+  regulator: RBI
+  requirement: Lenders must report all lending through apps to credit information companies, whatever its nature or tenor.
+  applies_to: Banks and NBFCs doing digital lending
+  data_covered: Credit information
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 17; RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 17
+  test: Confirm reporting flows to CICs exist and are disclosed in the notice.
+  evidence: CIC reporting logs; notice text
+  relationship: stricter
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether CIC reporting rests on s. 7(d) (CICs are not the State) or on consent.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent or s. 7(a); s. 7(d) does not fit as CICs are private
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI016
+  regulator: RBI
+  requirement: Before engaging an LSP, the lender must do enhanced due diligence covering its data privacy policies and storage systems, and keep reviewing its conduct; the lender remains fully liable for the LSP.
+  applies_to: Banks and NBFCs engaging LSPs
+  data_covered: Borrower data handled by LSPs
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 6; RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 6
+  test: Check the due diligence file for each LSP covers privacy and storage, and that periodic reviews happen.
+  evidence: LSP due diligence reports; review minutes; agreements
+  relationship: stricter
+  dpdpa_obligation: OB-12
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI017
+  regulator: RBI
+  requirement: Lenders must capture household income data for microfinance borrowers under a board-approved assessment policy, including household composition, assets and income sources of all members.
+  applies_to: Banks and NBFCs giving microfinance loans
+  data_covered: Household composition, assets, income of all household members
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/154, 28 Nov 2025), para 63; RBI (NBFCs – Credit Facilities) Directions, 2025 (RBI/DOR/2025-26/347, 28 Nov 2025), para 52
+  test: Check whose data is collected (including non-borrowing household members), what notice they get, and the ground relied on.
+  evidence: Income assessment form; notice; policy
+  relationship: tension
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  new_data_category: Household member data
+  storage_scope: none
+  ambiguity: "Data of other household members is collected from the borrower, not from them: notice and ground for those members are unclear."
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: s. 7(a) for the borrower; unclear for other household members
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI018
+  regulator: RBI
+  requirement: An account aggregator may retrieve, share or transfer a customer's financial information only on explicit consent, through a standardised consent artefact (identity, data requested, purpose, recipients, notification address, creation and expiry dates, AA signature).
+  applies_to: NBFC-Account Aggregators; financial information providers and users relying on them
+  data_covered: Financial information
+  tested_at: activity
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), paras 14(1), 15 to 19
+  test: Inspect a sample of consent artefacts for every required field; check the customer is told all attributes and their complaint rights at consent.
+  evidence: Consent artefact samples; consent screen screenshots
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether an AA must also register as a DPDP consent manager (Rule 4) to act as one for non-financial data.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent
+  licences:
+    - rbi_account_aggregator
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI019
+  regulator: RBI
+  requirement: Customers must be able to revoke consent, wholly or in part; a fresh artefact then goes to the provider. Electronic artefacts must be capable of being logged, audited and verified.
+  applies_to: NBFC-Account Aggregators
+  data_covered: Consent records
+  tested_at: activity
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), paras 20, 21
+  test: Test a partial revocation; confirm the provider receives a fresh artefact; check audit logs exist.
+  evidence: Revocation test record; consent audit log
+  relationship: stricter
+  dpdpa_obligation: OB-03
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent
+  licences:
+    - rbi_account_aggregator
+- id: RBI020
+  regulator: RBI
+  requirement: Financial information accessed by an AA must not reside with it; the AA must not access customer credentials or use third-party service providers for aggregation.
+  applies_to: NBFC-Account Aggregators
+  data_covered: Financial information; authentication credentials
+  tested_at: system
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), paras 14(7) to 14(9), 30(2)
+  test: Check AA systems for any persistence of financial information or credentials beyond transit.
+  evidence: Architecture diagram; database schema review; IS audit report
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: backups
+  ambiguity: Whether transient caches and logs count as information residing with the AA.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  retention:
+    kind: none
+    text: none | financial information must not reside with the AA
+    trigger: financial information must not reside with the AA
+  licences:
+    - rbi_account_aggregator
+- id: RBI021
+  regulator: RBI
+  requirement: Information received through an AA may not be used or disclosed by the AA or the user except as the consent artefact specifies; the AA may use customer data only for the aggregation service the customer asked for.
+  applies_to: NBFC-Account Aggregators; financial information users
+  data_covered: Financial information
+  tested_at: activity
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), paras 14(10), 28, 36
+  test: For each financial information user, compare actual downstream uses against the artefact's stated purpose.
+  evidence: Artefact purposes; downstream data flow map of the user
+  relationship: same
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent
+  licences:
+    - rbi_account_aggregator
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI022
+  regulator: RBI
+  requirement: Financial information providers must verify the artefact before sharing, digitally sign and securely transmit the data, and keep a log of all sharing requests and actions.
+  applies_to: Banks and NBFCs acting as financial information providers
+  data_covered: Financial information
+  tested_at: activity
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), paras 22 to 26
+  test: Check verification checks, signing, and the request log.
+  evidence: FIP request logs; API security configuration
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent (via the AA artefact)
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI023
+  regulator: RBI
+  requirement: AAs must protect systems against unauthorised access, alteration, destruction or disclosure, keep disaster recovery in place, and have an IS audit by CISA-certified external auditors at least every two years.
+  applies_to: NBFC-Account Aggregators
+  data_covered: All customer data
+  tested_at: system
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), para 30(4) to 30(6)
+  test: Check the last IS audit date and auditor certification; review findings.
+  evidence: IS audit report; RBI submission
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_account_aggregator
+- id: RBI024
+  regulator: RBI
+  requirement: AAs must let customers see a record of consents given and the users their data was shared with.
+  applies_to: NBFC-Account Aggregators
+  data_covered: Consent and sharing records
+  tested_at: entity
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), para 35
+  test: Check the customer dashboard shows consents and recipients.
+  evidence: Dashboard screenshots
+  relationship: same
+  dpdpa_obligation: OB-09
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_account_aggregator
+- id: RBI025
+  regulator: RBI
+  requirement: AAs must resolve complaints within one month and display the grievance officer's contact details and the right to appeal to RBI.
+  applies_to: NBFC-Account Aggregators
+  data_covered: Customer complaints
+  tested_at: entity
+  instrument: RBI (NBFC – Account Aggregator) Directions, 2025 (RBI/DoR/2025-26/368, 28 Nov 2025), paras 37 to 39
+  test: Check complaint resolution times against one month; check website display.
+  evidence: Complaint register; website screenshots
+  relationship: stricter
+  dpdpa_obligation: OB-10
+  status: in_force
+  effective_date: 2025-11-28
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: "One month under RBI vs up to 90 days under Rule 14(3): the shorter period governs in practice."
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_account_aggregator
+- id: RBI026
+  regulator: RBI
+  requirement: Report cyber incidents to RBI on the DAKSH portal within six hours of detection, and notify CERT-In; have a communication plan for escalating incidents to the Board, senior management and customers.
+  applies_to: Commercial banks (para nos. from 410); payments banks (428); NBFCs (461); SFBs (419); UCBs (437); AIFIs (456); CICs (470)
+  data_covered: All data
+  tested_at: entity
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410, 31 Jul 2026), paras 182, 183; RBI (Payments Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/428, 31 Jul 2026), para 181; RBI (NBFCs – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/461, 31 Jul 2026), paras 28 and 141; UNVERIFIED: RBI (Small Finance Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (419), para 181; RBI (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (437), para 88; RBI (All India Financial Institutions – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (456), para 177; RBI (Credit Information Companies – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (470), para 177"
+  test: Check the incident procedure names DAKSH, CERT-In and the Data Protection Board with their clocks; check a past incident's timestamps.
+  evidence: Incident response procedure; incident log with detection and reporting times
+  relationship: stricter
+  dpdpa_obligation: OB-07
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: A cyber incident and a personal data breach overlap but are not the same; one event can trigger RBI's 6 hours, CERT-In's 6 hours and the Board's 72 hours. Housing finance companies report to NHB, not RBI. SFB, UCB, AIFI and CIC citations (added 2 Dec 2026) come from a research tool and are not yet checked against the PDFs. CICs have no overlay of their own.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI027
+  regulator: RBI
+  requirement: Have a data loss / leakage prevention strategy covering endpoints, data in transit and stored data, with the same arrangements at vendor-managed facilities.
+  applies_to: Commercial banks; payments banks
+  data_covered: Customer and business data
+  tested_at: system
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410, 31 Jul 2026), paras 51, 52; RBI (Payments Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/428, 31 Jul 2026), paras 50, 51"
+  test: Check DLP tooling covers endpoints, network and storage, and that vendor contracts require equivalent DLP.
+  evidence: DLP policy and tool configuration; vendor contract clauses
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_payments_bank
+- id: RBI028
+  regulator: RBI
+  requirement: As owner of customers' personal and sensitive data, the bank must preserve its confidentiality, integrity and availability across the lifecycle, including at third-party vendors.
+  applies_to: Commercial banks; payments banks
+  data_covered: Customer personal data
+  tested_at: system
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410, 31 Jul 2026), para 53; RBI (Payments Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/428, 31 Jul 2026), para 52"
+  test: Check lifecycle controls (collection to disposal) and vendor obligations in contracts.
+  evidence: Data lifecycle policy; vendor contracts
+  relationship: same
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_payments_bank
+- id: RBI029
+  regulator: RBI
+  requirement: Every application that can access critical or sensitive information must keep audit trails with enough detail for forensics and dispute resolution, and logs must be monitored regularly.
+  applies_to: Commercial banks (para nos. from 410); payments banks (428); NBFCs (461); SFBs (419); UCBs (437); AIFIs (456); CICs (470)
+  data_covered: Logs and audit trails
+  tested_at: system
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410, 31 Jul 2026), paras 93 to 97; RBI (Payments Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/428, 31 Jul 2026), paras 92 to 96; RBI (NBFCs – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/461, 31 Jul 2026), paras 21(8), 109 to 111; UNVERIFIED: SFB directions (419), paras 92 to 96; UCB directions (437), paras 126 to 128; AIFI directions (456), paras 92 to 96; CIC directions (470), paras 92 to 96"
+  test: Check log settings per system, retention period and monitoring; compare retention against the one-year minimum in Rules 6 and 8(3).
+  evidence: Log configuration export; SIEM retention settings
+  relationship: same
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: No fixed log retention period; CERT-In's 180 days and DPDP's one year both apply. SFB, UCB, AIFI and CIC citations (added 2 Dec 2026) are unverified. The same source gave NBFC para 8(8) where this row has 21(8).
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI030
+  regulator: RBI
+  requirement: Allow access to information assets only for a valid business need; supervise and log privileged users; encrypt data at rest and in transit; use multi-factor authentication for privileged users of critical systems.
+  applies_to: Commercial banks (para nos. from 410); payments banks (428); NBFCs (461); SFBs (419); UCBs (437); AIFIs (456); CICs (470)
+  data_covered: All data
+  tested_at: system
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410, 31 Jul 2026), paras 104 to 111; RBI (Payments Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/428, 31 Jul 2026), paras 103 to 110; RBI (NBFCs – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/461, 31 Jul 2026), paras 21(3), 113 to 115; UNVERIFIED: SFB directions (419), paras 107 to 112; UCB directions (437), paras 45 to 51; AIFI directions (456), paras 107 to 112; CIC directions (470), paras 107 to 112"
+  test: Review access control lists, privileged access logs, encryption settings and MFA coverage.
+  evidence: IAM reports; encryption configuration; MFA enrolment
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: "SFB, UCB, AIFI and CIC citations (added 2 Dec 2026) are unverified and likely off: the same source gave commercial banks 107 to 113 and payments banks 107 to 112, where this row has 104 to 111 and 103 to 110."
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI031
+  regulator: RBI
+  requirement: Follow legal and regulatory requirements on the geographical location of infrastructure and cross-border movement of data in third-party arrangements; contracts must give audit rights to the bank and inspection rights to RBI.
+  applies_to: Commercial banks; payments banks; NBFCs (vendor risk)
+  data_covered: All data processed by vendors
+  tested_at: activity
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410, 31 Jul 2026), paras 126 to 135; RBI (Payments Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/428, 31 Jul 2026), paras 125 to 134; RBI (NBFCs – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/461, 31 Jul 2026), paras 60 to 62, 117"
+  test: For each vendor flow (3a, 3d), check hosting location against localisation rules and audit/inspection clauses in contracts.
+  evidence: Vendor register with hosting locations; contract clauses
+  relationship: same
+  dpdpa_obligation: OB-12
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_payments_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI032
+  regulator: RBI
+  requirement: Mask data used for development and testing by ATM switch and payment service providers.
+  applies_to: Commercial banks using third-party ATM switch / payment system ASPs
+  data_covered: Customer and card data
+  tested_at: system
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410, 31 Jul 2026), para 138(10)"
+  test: Check test environments use masked or synthetic data.
+  evidence: Test data management procedure; sample test database
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+- id: RBI033
+  regulator: RBI
+  requirement: NBFCs must have a board-approved information security policy covering asset inventory, role-based access, background checks for privileged staff, incident management and audit trails; outsourcing contracts must ensure provider data protection and access to logs.
+  applies_to: NBFCs (base layer ₹500 crore and above; middle layer and above)
+  data_covered: All data
+  tested_at: entity
+  instrument: "RBI (NBFCs – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/461, 31 Jul 2026), paras 20, 21, 60 to 62"
+  test: Check the policy covers each element; check outsourcing contracts.
+  evidence: IS policy; outsourcing contracts
+  relationship: same
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2026-07-31
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI034
+  regulator: RBI
+  requirement: Regulated entities should have a board-overseen data governance framework that complies with the DPDP Act and Rules, and should ensure customer data is handled in compliance with them.
+  applies_to: All RBI regulated entities
+  data_covered: All data, including personal data
+  tested_at: entity
+  instrument: RBI Guidance on Regulatory Expectations for Data Governance (draft, July 2026; reference no. not yet assigned), paras 6, 8, 9, 18
+  test: Check for a data governance framework, a board committee, and explicit DPDP alignment.
+  evidence: Data governance framework; committee terms of reference
+  relationship: same
+  dpdpa_obligation: OB-16
+  status: draft
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Draft guidance; RBI's use of 'should' suggests supervisory expectation rather than a binding direction.
+  overlays:
+    - banks
+    - nbfc_aa
+    - payments
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_aifi
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_account_aggregator
+    - rbi_credit_information_company
+    - rbi_payment_system
+- id: RBI035
+  regulator: RBI
+  requirement: Data should be created or acquired only for defined, legitimate purposes, with ownership, classification, usage intent and consent recorded at the point of capture; third-party data gets the same governance.
+  applies_to: All RBI regulated entities
+  data_covered: All data
+  tested_at: activity
+  instrument: RBI Guidance on Regulatory Expectations for Data Governance (draft, July 2026; reference no. not yet assigned), paras 33(v), 34 to 37, 48
+  test: Check metadata at capture records purpose, owner, classification, retention and consent.
+  evidence: Metadata catalogue extract
+  relationship: same
+  dpdpa_obligation: OB-16
+  status: draft
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - banks
+    - nbfc_aa
+    - payments
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_aifi
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_account_aggregator
+    - rbi_credit_information_company
+    - rbi_payment_system
+- id: RBI036
+  regulator: RBI
+  requirement: Retention periods should be justified by business, legal, regulatory or audit needs, and disposal should be secure, controlled and verifiable.
+  applies_to: All RBI regulated entities
+  data_covered: All data
+  tested_at: activity
+  instrument: RBI Guidance on Regulatory Expectations for Data Governance (draft, July 2026; reference no. not yet assigned), paras 41, 42
+  test: Check the retention schedule gives a justification per category and disposal is evidenced.
+  evidence: Retention schedule; disposal certificates
+  relationship: same
+  dpdpa_obligation: OB-08
+  status: draft
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - banks
+    - nbfc_aa
+    - payments
+  dpdpa_ground: Not about collection
+  retention:
+    kind: policy
+    text: policy | no fixed period; justified by business, legal, regulatory or audit need
+    trigger: no fixed period; justified by business, legal, regulatory or audit need
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_aifi
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_account_aggregator
+    - rbi_credit_information_company
+    - rbi_payment_system
+- id: RBI037
+  regulator: RBI
+  requirement: Data shared with third parties, including group entities, should be for approved purposes only, need-to-know, under non-disclosure terms, traceable, and subject to periodic audit; consent should be considered for customer data.
+  applies_to: All RBI regulated entities
+  data_covered: Data shared with third parties and group entities
+  tested_at: activity
+  instrument: RBI Guidance on Regulatory Expectations for Data Governance (draft, July 2026; reference no. not yet assigned), paras 60 to 63
+  test: For each outbound flow, check approved purpose, NDA, access scope and audit evidence.
+  evidence: Data sharing register; agreements; audit reports
+  relationship: same
+  dpdpa_obligation: OB-12
+  status: draft
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Group sharing is treated as third-party sharing; DPDP has no intra-group exemption either.
+  overlays:
+    - banks
+    - nbfc_aa
+    - payments
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_aifi
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_account_aggregator
+    - rbi_credit_information_company
+    - rbi_payment_system
+- id: SEBI001
+  regulator: SEBI
+  requirement: Regulatory Data (data on core and critical activities, investor communications through apps, and data required by law or deemed sensitive) must be stored and processed within India in legible, usable form. Only IT and cybersecurity data sent to global SOCs or SaaS security tools is exempt, and must be classified, reviewed yearly and approved by the board.
+  applies_to: All SEBI regulated entities in CSCRF scope (MIIs, brokers, DPs, AMCs, mutual funds, KRAs, RTAs, portfolio managers, AIFs, IAs/RAs and others listed in the circular)
+  data_covered: Regulatory Data, including investor personal data and investor–RE communications
+  tested_at: system
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, Data classification and localisation section (Regulatory Data definition) and PR.DS guidelines (localisation standard)
+  test: Check hosting region of every system holding Regulatory Data, including SaaS and backups; list any offshore IT/cyber data flows and their annual board approval.
+  evidence: Cloud region configuration; SaaS vendor data residency terms; board approval of exempted data
+  relationship: stricter
+  dpdpa_obligation: OB-13
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  new_data_category: Regulatory Data (SEBI)
+  storage_scope: backups
+  ambiguity: "Whether offshore CRM, email or support tools holding investor chats breach localisation. Glide path: 1 Jan 2025 for REs with an existing cyber circular; later dates for others, and SEBI has since extended timelines for some categories. Verify the date for the client's category."
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI002
+  regulator: SEBI
+  requirement: Exempted IT and cybersecurity data held outside India must be made available to SEBI, CERT-In or any government agency within 48 hours of a request.
+  applies_to: All SEBI regulated entities in CSCRF scope (MIIs, brokers, DPs, AMCs, mutual funds, KRAs, RTAs, portfolio managers, AIFs, IAs/RAs and others listed in the circular)
+  data_covered: IT and cybersecurity data (logs, telemetry) held offshore
+  tested_at: system
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, PR.DS guidelines on data localisation (item 2)
+  test: Check contracts with offshore SOC / SaaS security providers allow retrieval within 48 hours.
+  evidence: Vendor contract clauses; retrieval test record
+  relationship: stricter
+  dpdpa_obligation: OB-13
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: mirrors
+  ambiguity: "Glide path: 1 Jan 2025 for REs with an existing cyber circular; later dates for others, and SEBI has since extended timelines for some categories. Verify the date for the client's category."
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI003
+  regulator: SEBI
+  requirement: Notify SEBI and CERT-In within 6 hours of noticing a cyber incident or breach covered by the CERT-In directions, and file details on the SEBI incident portal within 24 hours. Brokers and DPs also notify stock exchanges / depositories within 6 hours. Other incidents go to SEBI, CERT-In and NCIIPC within 24 hours.
+  applies_to: All SEBI regulated entities in CSCRF scope (MIIs, brokers, DPs, AMCs, mutual funds, KRAs, RTAs, portfolio managers, AIFs, IAs/RAs and others listed in the circular)
+  data_covered: All data
+  tested_at: entity
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, RS.CO guidelines (RS.CO.S1 to S3)
+  test: Check the incident procedure lists SEBI email, SEBI portal, exchanges / depositories, CERT-In and the Data Protection Board with their clocks.
+  evidence: Incident response procedure; past incident timeline
+  relationship: stricter
+  dpdpa_obligation: OB-07
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: A personal data breach can trigger SEBI 6 h, CERT-In 6 h, exchange 6 h, portal 24 h and the Board's 72 h at once.
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI004
+  regulator: SEBI
+  requirement: Implement a log retention policy that meets SEBI, IT Act, DPDP Act and CERT-In requirements, collect logs from all sources, and monitor them.
+  applies_to: All SEBI regulated entities in CSCRF scope (MIIs, brokers, DPs, AMCs, mutual funds, KRAs, RTAs, portfolio managers, AIFs, IAs/RAs and others listed in the circular)
+  data_covered: System, application, database, security and audit logs
+  tested_at: system
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, PR.AA.S8
+  test: Check log sources are inventoried and retention is at least the longest of CERT-In (180 days rolling) and DPDP (one year).
+  evidence: Log source inventory; SIEM retention settings
+  relationship: same
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: "Glide path: 1 Jan 2025 for REs with an existing cyber circular; later dates for others, and SEBI has since extended timelines for some categories. Verify the date for the client's category."
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: policy
+    text: policy | log retention policy meeting SEBI, IT Act, DPDP Act and CERT-In requirements
+    trigger: log retention policy meeting SEBI, IT Act, DPDP Act and CERT-In requirements
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI005
+  regulator: SEBI
+  requirement: Have a data disposal and data retention policy that sets the value and lifetime of data, and securely wipe or destroy data on media and systems being disposed of.
+  applies_to: All SEBI regulated entities in CSCRF scope (MIIs, brokers, DPs, AMCs, mutual funds, KRAs, RTAs, portfolio managers, AIFs, IAs/RAs and others listed in the circular)
+  data_covered: All data
+  tested_at: activity
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, PR.AA.S13, PR.AA.S14
+  test: Check the retention schedule exists per data category and disposal is evidenced.
+  evidence: Retention and disposal policy; media destruction certificates
+  relationship: same
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: policy
+    text: policy | no fixed period; retention and disposal policy must set the lifetime of data
+    trigger: no fixed period; retention and disposal policy must set the lifetime of data
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI006
+  regulator: SEBI
+  requirement: Encrypt data in motion, at rest and (for cloud) in use with strong algorithms; deploy data loss prevention; prevent unauthorised copying or transmission of data held in a fiduciary capacity.
+  applies_to: All SEBI REs except small-size and self-certification REs
+  data_covered: All data, especially investor data
+  tested_at: system
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, PR.DS.S1 to S3
+  test: Check encryption settings per system, DLP coverage and controls on data shared with external parties.
+  evidence: Encryption configuration; DLP reports
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI007
+  regulator: SEBI
+  requirement: Mobile apps must not store user IDs, passwords, keys or other sensitive investor authentication data on the device, must wipe sensitive data from memory on exit, and must write sensitive information to the database encrypted.
+  applies_to: SEBI REs offering mobile apps (all except small-size, self-certification REs for some items)
+  data_covered: Investor authentication data and sensitive investor data
+  tested_at: system
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, mobile application security guidelines (items j and l)
+  test: Run a mobile app security test (OWASP MASVS) and check local storage and database encryption.
+  evidence: Mobile app VAPT report
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: primary
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI008
+  regulator: SEBI
+  requirement: Understand and comply with data protection requirements including the DPDP Act; have PII and privacy policies within the cybersecurity policy set; audit IT resources of the RE and its third-party providers.
+  applies_to: All SEBI regulated entities in CSCRF scope (MIIs, brokers, DPs, AMCs, mutual funds, KRAs, RTAs, portfolio managers, AIFs, IAs/RAs and others listed in the circular)
+  data_covered: All data
+  tested_at: entity
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, GV.OC.S2, GV.PO.S1, GV.PO.S2, GV.PO.S5
+  test: Check a privacy / PII policy exists, references DPDP, and that third-party audits cover data protection.
+  evidence: Privacy policy; audit reports of providers
+  relationship: same
+  dpdpa_obligation: OB-16
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI009
+  regulator: SEBI
+  requirement: Risk assessments must cover dependence on third-party providers and data storage, security and privacy protection.
+  applies_to: All SEBI REs except small-size, self-certification REs
+  data_covered: All data
+  tested_at: entity
+  instrument: SEBI Cybersecurity and Cyber Resilience Framework (CSCRF) for SEBI Regulated Entities, circular SEBI/HO/ITD-1/ITD_CSC_EXT/P/CIR/2024/113, 20 Aug 2024, ID.RA.S1, ID.RA.S2
+  test: Check the risk assessment has a privacy section covering storage and third parties.
+  evidence: Risk assessment report
+  relationship: same
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2025-01-01
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+    - sebi_mii
+- id: SEBI010
+  regulator: SEBI
+  requirement: Intermediaries must do initial KYC, upload KYC information to the KRA with authentication, and upload any changes; they must not use KYC data obtained from the KRA for any other purpose or share it for commercial gain, including with affiliates.
+  applies_to: SEBI-registered intermediaries using KRAs
+  data_covered: KYC data (identity, address, PAN, documents)
+  tested_at: activity
+  instrument: SEBI {KYC (Know Your Client) Registration Agency} Regulations, 2011, regs 16(a) to 16(e)
+  test: Check KYC data downloaded from the KRA is used only for KYC; check no sharing with affiliates or third parties.
+  evidence: Data Flow Register for KYC; KRA access logs
+  relationship: stricter
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2011-12-02
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether cross-selling within a group using KRA data is 'commercial gain by sharing'.
+  overlays:
+    - securities
+  dpdpa_ground: s. 7(a) (playbook default) for initial KYC; upload to KRA rests on the same ground
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+- id: SEBI011
+  regulator: SEBI
+  requirement: KRAs must store, safeguard and retrieve KYC records, retain them for the PMLA period, keep backups at a different place, prevent unauthorised access, restrict intermediaries to their own clients' records, keep an audit trail of every upload, change and download, and get periodic audits.
+  applies_to: KYC Registration Agencies
+  data_covered: KYC records
+  tested_at: system
+  instrument: SEBI {KYC (Know Your Client) Registration Agency} Regulations, 2011, regs 15(c) to 15(l), 15(p)
+  test: Check access controls limit intermediaries to their clients; check audit trail and backup site.
+  evidence: Access control design; audit trail sample; audit reports
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2011-12-02
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min PMLA period | as specified under PMLA
+    trigger: as specified under PMLA
+  licences:
+    - sebi_kra
+- id: SEBI012
+  regulator: SEBI
+  requirement: KRAs must send each client a letter confirming their details after receiving KYC documents.
+  applies_to: KYC Registration Agencies
+  data_covered: KYC data
+  tested_at: activity
+  instrument: SEBI {KYC (Know Your Client) Registration Agency} Regulations, 2011, reg 15(n)
+  test: Check confirmation letters are sent and whether they can serve as a DPDP notice to the client.
+  evidence: Letter template; dispatch log
+  relationship: same
+  dpdpa_obligation: OB-05
+  status: in_force
+  effective_date: 2011-12-02
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether the KRA is a data fiduciary or a processor for the intermediary.
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_kra
+- id: SEBI013
+  regulator: SEBI
+  requirement: KRAs must redress client grievances within 21 calendar days (reg 16C), and keep SEBI informed.
+  applies_to: KYC Registration Agencies
+  data_covered: Client complaints
+  tested_at: entity
+  instrument: SEBI {KYC (Know Your Client) Registration Agency} Regulations, 2011, regs 15(o), 16C
+  test: Check complaint resolution times.
+  evidence: Complaint register
+  relationship: stricter
+  dpdpa_obligation: OB-10
+  status: in_force
+  effective_date: 2011-12-02
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Reg 15(o) still says one month; reg 16C (later) says 21 days. Apply 21 days.
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_kra
+- id: SEBI014
+  regulator: SEBI
+  requirement: KRAs and intermediaries must not disclose confidential client information without the client's prior permission, except where law requires.
+  applies_to: KRAs and all SEBI-registered intermediaries
+  data_covered: Client information
+  tested_at: activity
+  instrument: SEBI {KYC (Know Your Client) Registration Agency} Regulations, 2011, Code of Conduct (Schedule III), item 6; SEBI (Intermediaries) Regulations, 2008 (as amended to 16 Apr 2026), Schedule III, item 3.4
+  test: For each outbound flow of client data, check client permission or the legal requirement.
+  evidence: Data Flow Register outbound flows; consent records
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2008-05-26
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Whether disclosure to processors (cloud, RTA) needs client permission under this code.
+  overlays:
+    - securities
+  dpdpa_ground: Consent; s. 7(d) where law requires disclosure to the State
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+- id: SEBI015
+  regulator: SEBI
+  requirement: Other financial sector entities specified by SEBI may access the KRA system for KYC, and the KRA system may connect to the central KYC registry.
+  applies_to: KRAs; entities regulated by other financial regulators accessing KRA data
+  data_covered: KYC data
+  tested_at: activity
+  instrument: SEBI {KYC (Know Your Client) Registration Agency} Regulations, 2011, reg 16A
+  test: Map flows from the KRA to non-SEBI entities and to CKYCR; confirm the client notice covers them.
+  evidence: Data Flow Register; notice text
+  relationship: tension
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2011-12-02
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Reuse of KYC data by other regulated entities needs its own ground under DPDP.
+  overlays:
+    - securities
+  dpdpa_ground: s. 7(d) for CKYCR; unclear for other entities' access
+  licences:
+    - sebi_kra
+- id: SEBI016
+  regulator: SEBI
+  requirement: Intermediaries must keep data and record-keeping continuous, protect records from loss or destruction, keep up-to-date backups of electronic records, and keep records traceable if originals are lost.
+  applies_to: All SEBI-registered intermediaries
+  data_covered: All client records
+  tested_at: system
+  instrument: SEBI (Intermediaries) Regulations, 2008 (as amended to 16 Apr 2026), Schedule III, items 5.2 and 6.4; reg 12(4)
+  test: Check backup coverage and restoration tests.
+  evidence: Backup policy; restoration test records
+  relationship: same
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2008-05-26
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+- id: SEBI017
+  regulator: SEBI
+  requirement: Intermediaries must display the compliance officer's contact details for complaints and redress investor grievances within 45 days (or as SEBI specifies), keeping records of grievances.
+  applies_to: All SEBI-registered intermediaries
+  data_covered: Investor complaints
+  tested_at: entity
+  instrument: SEBI (Intermediaries) Regulations, 2008 (as amended to 16 Apr 2026), regs 12(3), 13
+  test: Check display and resolution times; check whether the same officer handles DPDP rights requests.
+  evidence: Website screenshot; grievance register
+  relationship: stricter
+  dpdpa_obligation: OB-10
+  status: in_force
+  effective_date: 2008-05-26
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  licences:
+    - sebi_stock_broker
+    - sebi_depository_participant
+    - sebi_amc_mutual_fund
+    - sebi_kra
+    - sebi_rta
+    - sebi_investment_adviser
+    - sebi_research_analyst
+    - sebi_portfolio_manager
+    - sebi_aif
+- id: SEBI018
+  regulator: SEBI
+  requirement: Research institutions and others receiving SEBI data must sign a confidentiality undertaking, use the data only for the approved project, expunge it at the end and confirm within 5 days; SEBI may inspect. Data is usually anonymised and at least two years old.
+  applies_to: Research institutions, regulators and others receiving data from SEBI
+  data_covered: SEBI datasets (mostly anonymised)
+  tested_at: activity
+  instrument: SEBI Guidelines for Seeking Data (Data Sharing Policy), Version 2, 17 Oct 2019, Overview and sections A to C
+  test: Check the undertaking, retention end date and expunging confirmation.
+  evidence: Undertaking; expunging confirmation
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2019-10-17
+  last_verified: 2026-12-01
+  storage_scope: backups
+  ambiguity: Whether anonymised data is personal data under DPDP if re-identification is possible.
+  overlays:
+    - securities
+  dpdpa_ground: s. 17(2)(b) research exemption may apply if Rule 16 standards are met
+  retention:
+    kind: max
+    text: max end of approved project | expunge at the end, confirm within 5 days
+    trigger: expunge at the end, confirm within 5 days
+  licences:
+    - none_listed
+- id: IRDAI001
+  regulator: IRDAI
+  requirement: Obtain consent of the information provider on purpose, means and modes of use before collecting personal information; collect sensitive personal information only for a lawful purpose connected to a function, and only if necessary; tell individuals that data is collected, why, and who receives it.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: Personal information, including sensitive personal information (passwords, financial details, health, medical records, biometrics)
+  tested_at: activity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.1 (Data Classification), section 3.5.2
+  test: For each collection point, check the notice states purpose and recipients, consent is captured, and each sensitive field is necessary.
+  evidence: Proposal forms and app screens; consent records
+  relationship: same
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Built on the old SPDI Rules' 'sensitive personal information' categories, which DPDP does not use. Consent-first wording sits awkwardly with collection the Insurance Act requires.
+  overlays:
+    - insurance
+  dpdpa_ground: Consent per the guideline; s. 7(a) is available under DPDP for policy servicing
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI002
+  regulator: IRDAI
+  requirement: Do not keep personal or sensitive personal information longer than needed for the lawful purpose unless law requires; use it only for the purpose collected.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: Customer and employee personal data
+  tested_at: activity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.1, sections 3.5.2(3), 3.5.2(4), 3.5.4(3), 3.5.4(4)
+  test: Check the retention schedule ties each category to a purpose or law; check for secondary uses.
+  evidence: Retention schedule; Data Flow Register
+  relationship: same
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  retention:
+    kind: max
+    text: max as long as the lawful purpose needs | unless law requires longer
+    trigger: unless law requires longer
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI003
+  regulator: IRDAI
+  requirement: Let customers and employees review and modify the information they provided, and view their own sensitive information on request.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: Customer and employee personal data
+  tested_at: entity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.1, sections 3.5.2(5), 3.5.5(1)
+  test: Test the access and correction routes for customers and employees.
+  evidence: Rights request procedure; request log
+  relationship: same
+  dpdpa_obligation: OB-09
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI004
+  regulator: IRDAI
+  requirement: Disclose personal data outside the organisation only with consent or by agreement, to regulators and auditors, where law requires or permits, to insurers and lenders providing benefits to the individual, or to fraud prevention agencies; use DLP and rights management to prevent unauthorised disclosure.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: Customer and employee personal data
+  tested_at: activity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.1, section 3.5.5(2), 3.5.5(3)
+  test: Map each outbound flow to one of the listed grounds and to a DPDP ground.
+  evidence: Data Flow Register outbound flows; DLP reports
+  relationship: tension
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Disclosure 'to fraud prevention agencies' and 'to lenders' has no direct DPDP ground unless consent or s. 7(a) covers it.
+  overlays:
+    - insurance
+  dpdpa_ground: Consent or s. 7(a); s. 7(d) for disclosures to the State
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI005
+  regulator: IRDAI
+  requirement: Secure personal data per its classification (sensitive data as Confidential, other personal data as Restricted), give access on need-to-know only, and keep backups on removable media in a secure place.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: Customer and employee personal data
+  tested_at: system
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.1, sections 3.5.3, 3.5.4
+  test: Check classification labels in the asset register and access controls on systems holding personal data.
+  evidence: Asset register with classification; access reviews
+  relationship: same
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: backups
+  ambiguity: Built on the old SPDI Rules' 'sensitive personal information' categories, which DPDP does not use.
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI006
+  regulator: IRDAI
+  requirement: Report cyber incidents to CERT-In within 6 hours with a copy to IRDAI; report data privacy violations immediately to the concerned authority; define how incidents are reported to regulators, media, law enforcement and customers.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: All data
+  tested_at: entity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.10 (Incident and problem management), section 3.5; Policy 2.1, section 3.5
+  test: Check the incident procedure covers CERT-In, IRDAI, the Data Protection Board and affected individuals with their clocks.
+  evidence: Incident procedure; incident log
+  relationship: stricter
+  dpdpa_obligation: OB-07
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: "'Immediately' for privacy violations has no fixed clock; the Board's rule is 'without delay' plus 72 hours."
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI007
+  regulator: IRDAI
+  requirement: Keep ICT infrastructure logs for a rolling 180 days within India; retain activity logs and audit trails per record-retention and regulatory requirements; protect logs from tampering; make them available to IRDAI, CERT-In, CSIRT-Fin and law enforcement.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: Logs and audit trails
+  tested_at: system
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.16 (Monitoring, Logging and Assessment), section 3.3, items 10 to 16
+  test: Check log retention settings and storage location; compare with DPDP's one-year minimum.
+  evidence: SIEM retention and region configuration
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: primary
+  ambiguity: 180 days (CERT-In) is shorter than DPDP's one year for processing logs; keep the longer.
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min 180 days rolling | ICT infrastructure logs, kept in India
+    trigger: ICT infrastructure logs, kept in India
+    period:
+      amount: 180
+      unit: days
+    rolling: true
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI008
+  regulator: IRDAI
+  requirement: Cloud contracts must keep exclusive data ownership with the insurer (including backups), bar the provider from secondary use such as advertising, require notice of confirmed breaches without delay and suspected breaches within 4 hours, and allow regulator audit.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: All data hosted in the cloud
+  tested_at: activity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.19 (Cloud Security), sections 3.7.2, 5.7.3, 5.7.4
+  test: Review each cloud contract for the listed clauses.
+  evidence: Cloud service agreements
+  relationship: stricter
+  dpdpa_obligation: OB-12
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI009
+  regulator: IRDAI
+  requirement: Third-party service providers handling the organisation's information must sign non-disclosure agreements, be subject to audit, disclose sub-contracting, and return or allow deletion of data at the end of the engagement.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: All data handled by vendors
+  tested_at: activity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.14 (Third party service providers)
+  test: Review vendor contracts for NDA, audit, sub-contracting and exit data clauses.
+  evidence: Vendor contracts; vendor risk assessments
+  relationship: same
+  dpdpa_obligation: OB-12
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  retention:
+    kind: max
+    text: max end of engagement | provider returns or deletes data
+    trigger: provider returns or deletes data
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI010
+  regulator: IRDAI
+  requirement: Lost or stolen mobile devices holding organisation data must be reported and remotely wiped (IT acts within 4 hours).
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: Data on mobile devices
+  tested_at: system
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Policy 2.7 (Mobile security)
+  test: Check MDM coverage and remote-wipe logs.
+  evidence: MDM reports
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: primary
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: IRDAI011
+  regulator: IRDAI
+  requirement: An independent assurance audit must be done every year, with the report and board comments sent to IRDAI within 90 days of year end; intermediaries send theirs to the insurer.
+  applies_to: Insurers (including foreign reinsurance branches) and IRDAI-regulated insurance intermediaries; insurers must flow minimum standards down to agents, POSPs and surveyors
+  data_covered: All data
+  tested_at: entity
+  instrument: IRDAI Information and Cyber Security Guidelines, 2023 (IRDAI/GA&HR/GDL/MISC/88/04/2023, 24 Apr 2023), Section 1.10 (Compliance) and Annexure III
+  test: Check the latest audit report, its scope on data privacy, and submission date.
+  evidence: Annual audit report; submission acknowledgement
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2023-04-24
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - insurance
+  dpdpa_ground: Not about collection
+  licences:
+    - irdai_insurer
+    - irdai_intermediary
+- id: CERTIN001
+  regulator: CERT-In
+  requirement: Report the cyber incidents listed in Annexure I (including data breaches and data leaks) to CERT-In within 6 hours of noticing them or being told of them.
+  applies_to: All service providers, intermediaries, data centres, body corporates and government organisations
+  data_covered: All data
+  tested_at: entity
+  instrument: CERT-In Directions under s. 70B(6) of the IT Act, 2000, No. 20(3)/2022-CERT-In, 28 Apr 2022, direction (ii) and Annexure I
+  test: Check the incident procedure has a CERT-In step with a 6-hour clock that runs alongside the Board's 72-hour clock.
+  evidence: Incident procedure; CERT-In reporting log
+  relationship: stricter
+  dpdpa_obligation: OB-07
+  status: in_force
+  effective_date: 2022-06-27
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Applies to every body corporate, so it sits in the core module, not an overlay.
+  overlays:
+    - core
+  dpdpa_ground: Not about collection
+- id: CERTIN002
+  regulator: CERT-In
+  requirement: Enable logs on all ICT systems and keep them securely for a rolling 180 days within India; provide them to CERT-In with any incident report or on direction.
+  applies_to: All service providers, intermediaries, data centres, body corporates and government organisations
+  data_covered: ICT system logs
+  tested_at: system
+  instrument: CERT-In Directions under s. 70B(6) of the IT Act, 2000, No. 20(3)/2022-CERT-In, 28 Apr 2022, direction (iv)
+  test: Check log retention and storage region on each system; compare with DPDP's one-year minimum for processing logs.
+  evidence: SIEM / log platform retention and region settings
+  relationship: tension
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2022-06-27
+  last_verified: 2026-12-01
+  storage_scope: primary
+  ambiguity: "180 days (CERT-In) vs one year (DPDP Rules 6 and 8(3)): keep logs for at least one year, in India."
+  overlays:
+    - core
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min 180 days rolling | ICT system logs, kept in India
+    trigger: ICT system logs, kept in India
+    period:
+      amount: 180
+      unit: days
+    rolling: true
+- id: CERTIN003
+  regulator: CERT-In
+  requirement: Sync all ICT system clocks to NIC or NPL NTP servers (or a source traceable to them), and designate a Point of Contact for CERT-In.
+  applies_to: All service providers, intermediaries, data centres, body corporates and government organisations
+  data_covered: Logs
+  tested_at: entity
+  instrument: CERT-In Directions under s. 70B(6) of the IT Act, 2000, No. 20(3)/2022-CERT-In, 28 Apr 2022, directions (i) and (iii)
+  test: Check NTP configuration and that the Point of Contact has been notified to CERT-In.
+  evidence: NTP configuration; Point of Contact form
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2022-06-27
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - core
+  dpdpa_ground: Not about collection
+- id: CERTIN004
+  regulator: CERT-In
+  requirement: "Data centres, VPS providers, cloud service providers and VPN providers must collect and keep for 5 years after the account ends: validated subscriber names, hire period, IPs allotted, registration email/IP/timestamp, purpose of hire, validated address and contact numbers, and ownership pattern."
+  applies_to: Data centres, VPS providers, cloud service providers, VPN service providers
+  data_covered: Subscriber identity, contact, IP and usage data
+  tested_at: activity
+  instrument: CERT-In Directions under s. 70B(6) of the IT Act, 2000, No. 20(3)/2022-CERT-In, 28 Apr 2022, direction (v)
+  test: Check onboarding collects each field and retention is set to 5 years after account closure.
+  evidence: Onboarding form; retention configuration
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2022-06-27
+  last_verified: 2026-12-01
+  storage_scope: backups
+  ambiguity: Collection is mandated, but the DPDP ground is still consent or s. 7(a); s. 7(d) covers only disclosure to CERT-In.
+  overlays:
+    - cloud_vpn_dc
+  dpdpa_ground: s. 7(a) (playbook default) for collection; s. 7(d) for disclosure to CERT-In
+  retention:
+    kind: min
+    text: min 5 years | after the account ends
+    trigger: after the account ends
+    period:
+      amount: 5
+      unit: years
+- id: CERTIN005
+  regulator: CERT-In
+  requirement: Virtual asset service providers, exchanges and custodian wallet providers must keep all KYC information and financial transaction records (including IPs, timestamps, transaction IDs and addresses) for 5 years.
+  applies_to: Virtual asset service providers, virtual asset exchanges, custodian wallet providers
+  data_covered: KYC data; transaction records
+  tested_at: activity
+  instrument: CERT-In Directions under s. 70B(6) of the IT Act, 2000, No. 20(3)/2022-CERT-In, 28 Apr 2022, direction (vi)
+  test: Check retention of KYC and transaction records is at least 5 years.
+  evidence: Retention schedule; record samples
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  effective_date: 2022-06-27
+  last_verified: 2026-12-01
+  storage_scope: backups
+  overlays:
+    - virtual_assets
+  dpdpa_ground: s. 7(a) (playbook default)
+  retention:
+    kind: min
+    text: min 5 years | trigger as stated in the directions
+    trigger: trigger as stated in the directions
+    period:
+      amount: 5
+      unit: years
+- id: UIDAI001
+  regulator: UIDAI
+  requirement: Before collecting identity information for Aadhaar authentication, the requesting entity must get the individual's consent (a parent's or guardian's for a child), use the information only for authentication, and tell the individual what will be shared, how it will be used, and the alternatives to Aadhaar.
+  applies_to: Requesting entities (authentication user agencies and KYC user agencies)
+  data_covered: Aadhaar number, biometric and demographic information
+  tested_at: activity
+  instrument: Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (as amended), s. 8(2), 8(3)
+  test: Check the Aadhaar consent screen states the three disclosures and offers an alternative; check consent logs.
+  evidence: Consent screen; consent logs; alternative ID process
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2016-09-12
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: The requirement to offer alternatives means Aadhaar cannot be the only route.
+  overlays:
+    - aadhaar_use
+  dpdpa_ground: Consent (required by the Aadhaar Act)
+- id: UIDAI002
+  regulator: UIDAI
+  requirement: Offline verification (QR code, paperless e-KYC XML) needs consent and the same three disclosures; the verifying entity must not authenticate, and must not collect, use or store the Aadhaar number or biometrics for any purpose.
+  applies_to: Offline verification-seeking entities
+  data_covered: Demographic information from offline verification
+  tested_at: activity
+  instrument: Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (as amended), s. 8A
+  test: Check the offline verification flow masks or discards the Aadhaar number and stores no biometrics.
+  evidence: Data schema; stored record sample
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2019-07-25
+  last_verified: 2026-12-01
+  storage_scope: primary
+  overlays:
+    - aadhaar_use
+  dpdpa_ground: Consent (required by the Aadhaar Act)
+  retention:
+    kind: none
+    text: none | Aadhaar number and biometrics must not be stored
+    trigger: Aadhaar number and biometrics must not be stored
+- id: UIDAI003
+  regulator: UIDAI
+  requirement: Core biometric information may never be shared or stored (except buffered authentication); identity information may be used and disclosed only for the purposes told to the individual in writing at the time, in clear language, and not disclosed further without prior consent.
+  applies_to: Requesting entities and offline verification-seeking entities
+  data_covered: Core biometrics; identity information
+  tested_at: activity
+  instrument: Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (as amended), s. 29(1) to 29(3); Aadhaar (Sharing of Information) Regulations, 2016 (updated 15 Feb 2024), reg 4
+  test: Trace every downstream use of Aadhaar-derived data against the written purposes given at collection.
+  evidence: Data Flow Register; written purpose statements
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2016-09-12
+  last_verified: 2026-12-01
+  storage_scope: primary
+  overlays:
+    - aadhaar_use
+  dpdpa_ground: Consent
+  retention:
+    kind: none
+    text: none | core biometrics never stored (except buffered authentication)
+    trigger: core biometrics never stored (except buffered authentication)
+- id: UIDAI004
+  regulator: UIDAI
+  requirement: Anyone collecting an Aadhaar number or a document containing it must have a lawful purpose, tell the holder the purpose, whether giving it is mandatory (and under which law) and the alternatives, get consent for collection, storage and use, and not use or share it beyond those purposes without consent.
+  applies_to: Any entity that collects Aadhaar numbers or Aadhaar copies (employers, landlords, service providers, not only requesting entities)
+  data_covered: Aadhaar number; Aadhaar card copies
+  tested_at: activity
+  instrument: Aadhaar (Sharing of Information) Regulations, 2016 (updated 15 Feb 2024), reg 5
+  test: Find every form or upload that takes Aadhaar; check the notice states mandatory/voluntary status and alternatives.
+  evidence: Forms; notice text; consent records
+  relationship: stricter
+  dpdpa_obligation: OB-01
+  status: in_force
+  effective_date: 2016-09-14
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Employers collecting Aadhaar for HR rely on s. 7(i) under DPDP, but this regulation still requires consent.
+  overlays:
+    - aadhaar_use
+  dpdpa_ground: Consent (required by the regulation even where s. 7 would fit)
+- id: UIDAI005
+  regulator: UIDAI
+  requirement: Aadhaar numbers must never be published or displayed publicly; databases containing them must be redacted before being made public; transmission over the internet must be encrypted; Aadhaar numbers and documents must not be kept longer than the purpose stated at consent.
+  applies_to: Any entity holding Aadhaar numbers
+  data_covered: Aadhaar number; Aadhaar documents
+  tested_at: system
+  instrument: Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016 (as amended), s. 29(4); Aadhaar (Sharing of Information) Regulations, 2016 (updated 15 Feb 2024), reg 6
+  test: Search systems and published documents for unmasked Aadhaar numbers; check encryption in transit and retention.
+  evidence: Data discovery scan; retention configuration
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2016-09-14
+  last_verified: 2026-12-01
+  storage_scope: backups
+  ambiguity: UIDAI's Aadhaar Data Vault requirement (not in the source set) adds tokenised storage for requesting entities.
+  overlays:
+    - aadhaar_use
+  dpdpa_ground: Not about collection
+  retention:
+    kind: max
+    text: max as long as the purpose stated at consent | Aadhaar numbers and documents
+    trigger: Aadhaar numbers and documents
+- id: UIDAI006
+  regulator: UIDAI
+  requirement: Enrolling agencies must tell individuals at enrolment how their information will be used, who it will be shared with during authentication, and their right to access it and how; for minors, the disclosure goes to the parent or guardian.
+  applies_to: Aadhaar registrars and enrolling agencies (including banks acting as registrars)
+  data_covered: Enrolment data (demographic and biometric)
+  tested_at: activity
+  instrument: Aadhaar (Enrolment and Update) Regulations, 2016 (updated 10 May 2026), reg 9
+  test: Check the enrolment form carries the Schedule I disclosures.
+  evidence: Enrolment form
+  relationship: same
+  dpdpa_obligation: OB-01
+  status: in_force
+  effective_date: 2016-09-12
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - aadhaar_use
+  dpdpa_ground: s. 7(b) where for a State benefit; otherwise consent
+- id: UIDAI007
+  regulator: UIDAI
+  requirement: Registrars and enrolling agencies may use only UIDAI-authorised software and certified biometric devices for enrolment and update.
+  applies_to: Aadhaar registrars and enrolling agencies
+  data_covered: Enrolment data
+  tested_at: system
+  instrument: Aadhaar (Enrolment and Update) Regulations, 2016 (updated 10 May 2026), regs 8, 18
+  test: Check device certification and software versions at enrolment centres.
+  evidence: Device certificates; software inventory
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  effective_date: 2016-09-12
+  last_verified: 2026-12-01
+  storage_scope: none
+  overlays:
+    - aadhaar_use
+  dpdpa_ground: Not about collection
+- id: TRAI001
+  regulator: TRAI / DoT
+  requirement: Commercial communications may be sent only according to the recipient's registered preferences or digitally registered explicit consent, using registered headers and registered consent templates; consent is recorded on a distributed ledger.
+  applies_to: Senders and principal entities sending promotional calls or SMS (any sector); telecom access providers
+  data_covered: Mobile numbers; consent records
+  tested_at: activity
+  instrument: Telecom Commercial Communications Customer Preference Regulations, 2018 (TRAI, 19 Jul 2018), regs 3, 9, 10 and Schedule I
+  test: Check promotional SMS and calls go only to numbers with a DL-Consent record or matching preference; check templates are registered.
+  evidence: DLT consent records; header and template registrations
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  effective_date: 2018-07-19
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Later amendments to these regulations (not in the source set) may change the consent rules; check the current text.
+  overlays:
+    - commercial_comms
+  dpdpa_ground: Consent (explicit consent on the DLT register)
+- id: TRAI002
+  regulator: TRAI / DoT
+  requirement: Customers can revoke consent free of charge (SMS or call to 1909, the number in the message, customer care, IVR, app or web); the number must be removed from the sender's consent record within 1 business day, with an acknowledgement.
+  applies_to: Telecom access providers; senders relying on DLT consent
+  data_covered: Consent records
+  tested_at: activity
+  instrument: Telecom Commercial Communications Customer Preference Regulations, 2018 (TRAI, 19 Jul 2018), Schedule II, item 7
+  test: Check DPDP withdrawals received by the client are also pushed to the DLT consent record, and DLT revocations stop the client's own marketing.
+  evidence: Withdrawal sync process; revocation logs
+  relationship: stricter
+  dpdpa_obligation: OB-03
+  status: in_force
+  effective_date: 2018-07-19
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Two consent stores (client's own and the DLT ledger) must stay in sync; neither law says how.
+  overlays:
+    - commercial_comms
+  dpdpa_ground: Consent
+- id: DOT001
+  regulator: TRAI / DoT
+  requirement: Digital KYC for new mobile connections must use the licensee's authenticated app, capture a live photograph of the customer and of original ID documents watermarked with CAF number, GPS coordinates, POS code, date and time, and take OTP-based customer and POS signatures.
+  applies_to: Telecom licensees with access service authorisation and their points of sale
+  data_covered: Live photograph, ID documents, GPS location, mobile numbers of customer and alternate contact
+  tested_at: activity
+  instrument: DoT instructions on Alternate Digital KYC Process for new mobile connections, No. 800-26/2016-AS.II, 3 Apr 2019, para 1(a) to 1(n)
+  test: Walk through the POS app; check what is stored, where, and for how long; check the notice covers GPS and the alternate number holder.
+  evidence: POS app screens; CAF sample; data retention setting
+  relationship: stricter
+  dpdpa_obligation: OB-04
+  status: in_force
+  effective_date: 2019-04-03
+  last_verified: 2026-12-01
+  new_data_category: Location (GPS watermark)
+  storage_scope: none
+  ambiguity: "An alternate number of a family member or friend may be used for the OTP signature: that person gets no notice."
+  overlays:
+    - telecom
+  dpdpa_ground: s. 7(a) (playbook default)
+- id: TRAI003
+  regulator: TRAI / DoT
+  requirement: "Recommendation: DTH operators should install connections only at the CAF address, verify subscriber identity by OTP to the registered mobile, collect proof of identity where no mobile is given, and link existing set-top boxes to a mobile number within two years."
+  applies_to: DTH operators
+  data_covered: Subscriber identity, address, mobile number
+  tested_at: activity
+  instrument: TRAI Recommendations on KYC of DTH Set Top Boxes, 24 Oct 2019, paras 3.1, 3.2
+  test: "Only if the Ministry has adopted it: check KYC flow for DTH connections."
+  evidence: KYC procedure
+  relationship: same
+  dpdpa_obligation: OB-04
+  status: recommendation
+  effective_date: 2019-10-24
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Not binding unless adopted by the Ministry of Information and Broadcasting.
+  overlays:
+    - telecom
+  dpdpa_ground: s. 7(a) (playbook default)
+- id: TRAI004
+  regulator: TRAI / DoT
+  requirement: "Recommendation: adopt Aadhaar e-KYC and a prescribed CAF for verifying fixed-line, internet and broadband subscribers, as for mobile."
+  applies_to: Internet service providers and fixed-line licensees
+  data_covered: Subscriber KYC data
+  tested_at: activity
+  instrument: TRAI letter to DoT, Subscriber verification – Adoption of e-KYC service UIDAI for fixed-line, internet and broadband, F.No. 9-12/2017-BB&PA, 16 May 2017
+  test: Check whether any Aadhaar e-KYC is used, and if so that UIDAI001 to UIDAI005 are met.
+  evidence: KYC procedure
+  relationship: same
+  dpdpa_obligation: OB-04
+  status: recommendation
+  effective_date: 2017-05-16
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Overtaken by the 2018 Puttaswamy (Aadhaar) judgment and the 2019 amendments making Aadhaar KYC voluntary.
+  overlays:
+    - telecom
+    - aadhaar_use
+  dpdpa_ground: Consent (Aadhaar)
+- id: TRAI005
+  regulator: TRAI / DoT
+  requirement: "Recommendation and draft rules: TRAI backs a DEPA-style consent framework for sharing KYC data on number porting; the draft Telecommunications (Authorisation) Rules 2025 (draft rule 41) bar authorised entities from seeking user information beyond what is necessary and from divulging it except with express consent."
+  applies_to: Telecom service providers (authorised entities under the Telecommunications Act, 2023)
+  data_covered: Subscriber KYC and user information
+  tested_at: activity
+  instrument: TRAI response to back-reference on data economy recommendations, 17 Nov 2025 (citing draft rule 41, circulated 5 Sep 2025)
+  test: Track whether rule 41 is notified; if so, test data minimisation and disclosure controls.
+  evidence: Data Flow Register for subscriber data
+  relationship: same
+  dpdpa_obligation: OB-02
+  status: draft
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Draft rules; final text may differ.
+  overlays:
+    - telecom
+  dpdpa_ground: Consent
+- id: HEALTH001
+  regulator: Health regulator
+  requirement: Data fiduciaries in the health ecosystem may collect or process personal data only with valid consent (free, informed, clear, specific, capable of withdrawal), for purposes specified, through a consent manager where used.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Health data and other personal data
+  tested_at: activity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clauses 8, 9, 11"
+  test: Check consent capture and consent artefacts in ABDM flows.
+  evidence: Consent artefacts; consent manager logs
+  relationship: tension
+  dpdpa_obligation: OB-02
+  status: in_force
+  last_verified: 2026-12-01
+  new_data_category: Health records
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP. Consent-only basis is narrower than DPDP, which allows s. 7(f) and 7(g) for emergencies and epidemics.
+  overlays:
+    - healthcare
+  dpdpa_ground: Consent (policy requires it); DPDP also allows s. 7(f), 7(g)
+- id: HEALTH002
+  regulator: Health regulator
+  requirement: Give a clear privacy notice before collection, with fresh consent for new purposes; publish a privacy policy and a privacy-by-design policy on the website.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Health data
+  tested_at: entity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clauses 10, 26.3"
+  test: Compare the notice and published policies against clause 10.3 and Rule 3.
+  evidence: Privacy notice; privacy policy; privacy-by-design policy
+  relationship: stricter
+  dpdpa_obligation: OB-01
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP.
+  overlays:
+    - healthcare
+  dpdpa_ground: Not about collection
+- id: HEALTH003
+  regulator: Health regulator
+  requirement: A child's data may be processed only with consent of a parent or guardian, who must submit proof of relationship and identity.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Children's health data
+  tested_at: activity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clause 12"
+  test: Check parental consent capture and proof of relationship.
+  evidence: Parental consent records
+  relationship: same
+  dpdpa_obligation: OB-11
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP.
+  overlays:
+    - healthcare
+  dpdpa_ground: Consent of parent or guardian
+- id: HEALTH004
+  regulator: Health regulator
+  requirement: Share personal data with a health information user only on verified, unrevoked consent; keep a record of every consent used for sharing; recipients must not use data beyond the consented purpose, must minimise data, and must not retain it beyond the period needed.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Health records shared between providers and users
+  tested_at: activity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clauses 28, 30"
+  test: Check consent verification before sharing and the sharing audit log.
+  evidence: Consent verification logs; sharing audit trail
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP.
+  overlays:
+    - healthcare
+  dpdpa_ground: Consent
+- id: HEALTH005
+  regulator: Health regulator
+  requirement: Do not publish, display or post personal data publicly; databases may be made public only if anonymised or de-identified and aggregated.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Health data
+  tested_at: activity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clauses 29, 31"
+  test: Check any published datasets are anonymised and aggregated.
+  evidence: Published dataset review
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP.
+  overlays:
+    - healthcare
+  dpdpa_ground: Not about collection
+- id: HEALTH006
+  regulator: Health regulator
+  requirement: Keep a documented information security programme, review safeguards periodically, run DPIAs before new or high-risk processing, keep records of processing, keep a strict audit trail, and audit processors periodically.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Health data
+  tested_at: entity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clauses 27.1 to 27.5"
+  test: Check for the ISP, DPIAs, processing records and audit trails.
+  evidence: Information security policy; DPIAs; record of processing
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP. DPIA is required here for all such entities; under DPDP only SDFs must do one.
+  overlays:
+    - healthcare
+  dpdpa_ground: Not about collection
+- id: HEALTH007
+  regulator: Health regulator
+  requirement: Data principals can access, correct, erase and port their data and restrict disclosure; designate a Data Protection Officer / Grievance Officer, publish their details, and resolve grievances within one month.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Health data
+  tested_at: entity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clauses 14, 32"
+  test: Test the rights request route and grievance resolution times.
+  evidence: Rights request log; grievance register
+  relationship: stricter
+  dpdpa_obligation: OB-09
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP. One month is shorter than the 90 days allowed by Rule 14(3).
+  overlays:
+    - healthcare
+  dpdpa_ground: Not about collection
+- id: HEALTH008
+  regulator: Health regulator
+  requirement: Have a publicly displayed personal data breach procedure; notify breaches to authorities required by law (including CERT-In) and to NDHM in a timely manner.
+  applies_to: "Entities in the National Digital Health Ecosystem (ABDM): health facilities, health information providers and users, insurers and other payers, researchers, and others issued an ID under the policy"
+  data_covered: Health data
+  tested_at: entity
+  instrument: "National Digital Health Mission: Health Data Management Policy (MoHFW), clause 33"
+  test: Check the breach procedure includes NDHM, CERT-In and the Data Protection Board.
+  evidence: Breach procedure (published)
+  relationship: stricter
+  dpdpa_obligation: OB-07
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Policy, not statute; binds entities that join ABDM. Uses SPDI-era terms and predates DPDP.
+  overlays:
+    - healthcare
+  dpdpa_ground: Not about collection
+- id: HEALTH009
+  regulator: Health regulator
+  requirement: Health records must be preserved, not destroyed, during the lifetime of the patient; after death they may be made inactive.
+  applies_to: Healthcare providers maintaining electronic medical records
+  data_covered: Electronic medical records
+  tested_at: activity
+  instrument: Electronic Health Record (EHR) Standards for India, 2016 (MoHFW e-Health Division), Electronic Medical Records Preservation
+  test: Compare the record retention schedule with this standard and with s. 8(7).
+  evidence: Retention schedule
+  relationship: tension
+  dpdpa_obligation: OB-08
+  status: in_force
+  last_verified: 2026-12-01
+  new_data_category: Health records
+  storage_scope: backups
+  ambiguity: Lifetime retention pulls against DPDP erasure once the purpose is served; standards are advisory unless adopted by law, contract or ABDM.
+  overlays:
+    - healthcare
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min lifetime of the patient | may be made inactive after death
+    trigger: may be made inactive after death
+- id: HEALTH010
+  regulator: Health regulator
+  requirement: Patients can view their records, request correction within 30 days of discharge or encounter, get a copy within 30 days, restrict disclosure, and get an account of disclosures; general consent for treatment and payment, specific consent for other uses.
+  applies_to: Healthcare providers maintaining electronic medical records
+  data_covered: Electronic medical records
+  tested_at: entity
+  instrument: Electronic Health Record (EHR) Standards for India, 2016 (MoHFW e-Health Division), Data Ownership of Health Records (data access, disclosure, patient privileges)
+  test: Test the access, copy and disclosure-accounting routes.
+  evidence: Rights request log; disclosure log
+  relationship: stricter
+  dpdpa_obligation: OB-09
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: Advisory standard; the 30-day correction window is narrower than s. 12, which has no time limit.
+  overlays:
+    - healthcare
+  dpdpa_ground: Consent
+- id: HEALTH011
+  regulator: Health regulator
+  requirement: EHR systems must keep strict, immutable audit trails, use access control per ISO standards, encrypt with at least 256-bit keys and use TLS 1.2 for connections.
+  applies_to: Healthcare providers and EHR system vendors
+  data_covered: Electronic medical records
+  tested_at: system
+  instrument: Electronic Health Record (EHR) Standards for India, 2016 (MoHFW e-Health Division), Data Privacy and Security standards (items 28 to 34)
+  test: Check audit trails, access control and encryption settings in the EHR system.
+  evidence: EHR configuration; audit trail sample
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  last_verified: 2026-12-01
+  storage_scope: none
+  ambiguity: TLS 1.2 is a 2016 baseline; current practice is TLS 1.3.
+  overlays:
+    - healthcare
+  dpdpa_ground: Not about collection
+- id: SEBI019
+  regulator: SEBI
+  requirement: Investment advisers must keep client records (including KYC, risk profiling, suitability and advice records) for at least 5 years; longer where a dispute is pending or SEBI directs preservation.
+  applies_to: SEBI-registered investment advisers
+  data_covered: Client records, KYC and advice records
+  tested_at: activity
+  instrument: SEBI (Investment Advisers) Regulations, 2013, reg 19(2); IA Master Circular (extension where dispute pending or SEBI directs)
+  test: Check the retention schedule sets at least 5 years for these records and provides a legal-hold override for disputes and SEBI directions; sample deletions to confirm none happened early.
+  evidence: Retention schedule; legal-hold procedure; deletion logs
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  storage_scope: none
+  ambiguity: How long the dispute or SEBI-direction extension runs, and who decides it is lifted.
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min 5 years | date of record (extended while a dispute is pending or SEBI directs)
+    trigger: date of record (extended while a dispute is pending or SEBI directs)
+    period:
+      amount: 5
+      unit: years
+  licences:
+    - sebi_investment_adviser
+- id: SEBI020
+  regulator: SEBI
+  requirement: Research analysts must keep records for at least 5 years, physically or electronically; records signed and kept electronically must be digitally signed.
+  applies_to: SEBI-registered research analysts
+  data_covered: Research reports, client and records under the RA Regulations
+  tested_at: activity
+  instrument: SEBI (Research Analysts) Regulations, 2014, reg 25(2)
+  test: Check the retention schedule sets at least 5 years; for electronic signed records, confirm digital signatures are applied and verifiable.
+  evidence: Retention schedule; sample of digitally signed records
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  storage_scope: none
+  ambiguity: What the 5 years runs from (creation or end of relationship) if the regulation is silent.
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min 5 years | date of record
+    trigger: date of record
+    period:
+      amount: 5
+      unit: years
+  licences:
+    - sebi_research_analyst
+- id: SEBI021
+  regulator: SEBI
+  requirement: Portfolio managers must keep books of account and other records for at least 5 years.
+  applies_to: SEBI-registered portfolio managers
+  data_covered: Books of account and client records
+  tested_at: activity
+  instrument: SEBI (Portfolio Managers) Regulations, 2020, reg 29
+  test: Check the retention schedule sets at least 5 years for books of account and client records; sample deletions.
+  evidence: Retention schedule; deletion logs
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  storage_scope: none
+  ambiguity: Which client records count as 'other records'.
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min 5 years | date of record
+    trigger: date of record
+    period:
+      amount: 5
+      unit: years
+  licences:
+    - sebi_portfolio_manager
+- id: SEBI022
+  regulator: SEBI
+  requirement: AIFs must keep records for 5 years after the fund is wound up.
+  applies_to: SEBI-registered alternative investment funds and their managers
+  data_covered: Fund and investor records
+  tested_at: activity
+  instrument: SEBI (Alternative Investment Funds) Regulations, 2012, reg 27(2)
+  test: Check the retention schedule ties investor records to the fund's winding-up date plus 5 years, not to the investor's exit.
+  evidence: Retention schedule; fund lifecycle records
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  storage_scope: none
+  ambiguity: Investor data from early exits must still be kept until 5 years after winding up, which may be many years; check whether the client treats exit as the trigger.
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min 5 years | winding up of the fund
+    trigger: winding up of the fund
+    period:
+      amount: 5
+      unit: years
+  licences:
+    - sebi_aif
+- id: SEBI023
+  regulator: SEBI
+  requirement: Migrated venture capital funds must keep records for 8 years after winding up.
+  applies_to: Venture capital funds migrated to the AIF Regulations
+  data_covered: Fund and investor records
+  tested_at: activity
+  instrument: SEBI (Alternative Investment Funds) Regulations, 2012, reg 19AH
+  test: Check the retention schedule ties investor records to the fund's winding-up date plus 8 years.
+  evidence: Retention schedule; fund lifecycle records
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  storage_scope: none
+  overlays:
+    - securities
+  dpdpa_ground: Not about collection
+  retention:
+    kind: min
+    text: min 8 years | winding up of the fund
+    trigger: winding up of the fund
+    period:
+      amount: 8
+      unit: years
+  licences:
+    - sebi_aif
+- id: RBI038
+  regulator: RBI
+  requirement: Offer digital channels only on the customer's express willingness, never bundled without their knowledge; provide digital payment products only on a specific written or authenticated electronic requisition with positive acknowledgement of the terms and conditions.
+  applies_to: Commercial banks; payments banks; SFBs
+  data_covered: Channel enrolment and requisition records
+  tested_at: activity
+  instrument: RBI (Commercial Banks – Digital Payment Security Controls) Directions, 2026 (RBI/DoS/2026-27/411, DoS.CO.CSITEG.5/31.01.015/2026-27, 31 Jul 2026), Ch IV paras 62, 65; RBI (Payments Banks – Digital Payment Security Controls) Supervisory Directions, 2026, Ch IV paras 62, 65; RBI (Small Finance Banks – Digital Payment Security Controls) Directions, 2026, Ch IV paras 62, 65
+  test: For each digital channel, check enrolment needs a customer request and positive acknowledgement of terms, and that account opening does not switch channels on by default.
+  evidence: Enrolment flow screenshots; sample requisition records with timestamps
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  storage_scope: none
+  ambiguity: Citations unverified. Whether a channel switched on at account opening with an opt-out counts as express willingness.
+  overlays:
+    - banks
+  dpdpa_ground: Consent
+  licences:
+    - rbi_commercial_bank
+    - rbi_payments_bank
+    - rbi_small_finance_bank
+- id: RBI039
+  regulator: RBI
+  requirement: Mobile payment apps must collect only minimal data and request only the app permissions they need.
+  applies_to: Commercial banks; payments banks; SFBs; credit-card-issuing NBFCs only
+  data_covered: App data and device permissions
+  tested_at: system
+  instrument: RBI (Commercial Banks – Digital Payment Security Controls) Directions, 2026 (RBI/DoS/2026-27/411), Ch V para 68(2)(vii); RBI (Payments Banks – Digital Payment Security Controls) Supervisory Directions, 2026, Ch V para 68(2)(vii); RBI (Small Finance Banks – Digital Payment Security Controls) Directions, 2026, Ch V para 68(2)(vii); RBI (NBFCs – Digital Payment Security Controls) Directions, 2026 (RBI/DoS/2026-27/462, DoS.CO.CSITEG.56/31.01.015/2026-27), Ch V para 68(2)(vii)
+  test: Compare the app's requested permissions and collected fields with a documented need for each.
+  evidence: App permission list (manifest / entitlements); permission justification register
+  relationship: stricter
+  dpdpa_obligation: OB-02
+  status: in_force
+  new_data_category: Device permissions
+  storage_scope: none
+  ambiguity: Citations unverified. 'Minimal' is undefined. NBFCs are covered only if they issue credit cards.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Consent
+  licences:
+    - rbi_commercial_bank
+    - rbi_payments_bank
+    - rbi_small_finance_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+- id: RBI040
+  regulator: RBI
+  requirement: Implement controls for remote management, wiping and locking of mobile devices, including laptops.
+  applies_to: Commercial banks; SFBs; payments banks; AIFIs; CICs
+  data_covered: All data on endpoints
+  tested_at: system
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410), para 54; SFB (419), payments bank (428), AIFI (456) and CIC (470) framework directions, para 53"
+  test: Check device management covers every laptop and mobile with access to personal data, and test a remote lock and wipe.
+  evidence: Device management enrolment report against the asset inventory; wipe test record
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  storage_scope: none
+  ambiguity: "Citations unverified; the chapter for para 53 was given as both III and V. Not cited for UCBs or NBFCs: the paragraphs offered cover remote access, a different control."
+  overlays:
+    - banks
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI041
+  regulator: RBI
+  requirement: Storage media containing sensitive data must be completely erased or physically destroyed before disposal.
+  applies_to: UCBs
+  data_covered: Sensitive data on storage media
+  tested_at: entity
+  instrument: "RBI (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (437), Ch III para 58"
+  test: Check the media disposal procedure and certificates of destruction for retired media.
+  evidence: Media disposal log; destruction or wiping certificates
+  relationship: stricter
+  dpdpa_obligation: OB-08
+  status: in_force
+  storage_scope: none
+  ambiguity: "Citation unverified. Not cited for other entity types: their paragraphs cover erasing removable media after use, not disposal."
+  overlays:
+    - banks
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_urban_cooperative_bank
+- id: RBI042
+  regulator: RBI
+  requirement: Vendor due diligence must cover contingency planning for unexpected contract termination, orderly return or secure disposal of assets, and retention of ownership of data in its original form.
+  applies_to: UCBs
+  data_covered: Data held by vendors
+  tested_at: entity
+  instrument: "RBI (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (437), Ch IV para 72(2)"
+  test: Check vendor contracts include exit, data return or disposal, and data ownership clauses; check exit records for ended contracts.
+  evidence: Sample vendor contracts; exit or destruction certificates
+  relationship: stricter
+  dpdpa_obligation: OB-12
+  status: in_force
+  storage_scope: none
+  ambiguity: "Citation unverified. Not cited for other entity types: the paragraphs offered for NBFCs and commercial banks cover audit rights, not return or disposal."
+  overlays:
+    - banks
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_urban_cooperative_bank
+- id: RBI043
+  regulator: RBI
+  requirement: Back up data and periodically restore backups to check they are usable.
+  applies_to: Commercial banks; UCBs
+  data_covered: All data
+  tested_at: system
+  instrument: "RBI (Commercial Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (RBI/DoS/2026-27/410), Ch V paras 164, 166; RBI (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026 (437), Ch III paras 62 to 64"
+  test: Check the backup schedule and restoration test records for each system.
+  evidence: Backup job logs; restoration test reports
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  storage_scope: none
+  ambiguity: Citations unverified. Check whether the paragraphs require offline copies or only periodic backups. SFB, payments bank, AIFI, CIC and NBFC citations were hedged and are left out.
+  overlays:
+    - banks
+  dpdpa_ground: Not about collection
+  licences:
+    - rbi_commercial_bank
+    - rbi_urban_cooperative_bank
+- id: RBI044
+  regulator: RBI
+  requirement: Run vulnerability assessments at least every 6 months on critical information systems and customer-facing DMZ systems, and also before and after implementation and after major changes; report closure status of findings to the ITSC and ISC at least quarterly.
+  applies_to: RBI regulated entities under the cybersecurity framework directions (commercial banks, SFBs, payments banks, UCBs, NBFCs, AIFIs, CICs); scope per entity type to be confirmed
+  data_covered: All data on critical and DMZ systems
+  tested_at: system
+  instrument: "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 (entity-wise); paragraphs to be confirmed"
+  test: Check the date of the latest VA for each critical and DMZ system is within 6 months, that VAs ran around recent go-lives and major changes, and that closure status went to the ITSC and ISC each quarter.
+  evidence: VA reports with dates per system; change records; ITSC / ISC minutes
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  storage_scope: none
+  ambiguity: No paragraph references yet. Whether every entity type (e.g. UCB Levels I to IV, base-layer NBFCs) is bound, or only some.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  frequency:
+    events:
+      - before and after implementation
+      - after major changes
+    text: every 6 months; before and after implementation; after major changes | critical systems and customer-facing DMZ systems
+    covers: critical systems and customer-facing DMZ systems
+    every:
+      amount: 6
+      unit: months
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI045
+  regulator: RBI
+  requirement: Run penetration tests at least every 12 months on critical information systems and DMZ systems; report closure status of findings to the ITSC and ISC at least quarterly.
+  applies_to: RBI regulated entities under the cybersecurity framework directions (commercial banks, SFBs, payments banks, UCBs, NBFCs, AIFIs, CICs); scope per entity type to be confirmed
+  data_covered: All data on critical and DMZ systems
+  tested_at: system
+  instrument: "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 (entity-wise); paragraphs to be confirmed"
+  test: Check the date of the latest PT for each critical and DMZ system is within 12 months and that open findings are tracked to closure.
+  evidence: PT reports with dates per system; findings tracker; ITSC / ISC minutes
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  storage_scope: none
+  ambiguity: No paragraph references yet. Whether every entity type is bound, or only some.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  frequency:
+    events: []
+    text: every 12 months | critical systems and DMZ systems
+    covers: critical systems and DMZ systems
+    every:
+      amount: 12
+      unit: months
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI046
+  regulator: RBI
+  requirement: Run disaster recovery drills at least every 6 months for critical information systems, switching over to the DR site and running it as primary for at least one full working day (beginning to end of day).
+  applies_to: RBI regulated entities under the cybersecurity framework directions (commercial banks, SFBs, payments banks, UCBs, NBFCs, AIFIs, CICs); scope per entity type to be confirmed
+  data_covered: All data on critical systems
+  tested_at: system
+  instrument: "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 (entity-wise); paragraphs to be confirmed"
+  test: Check the latest DR drill for each critical system is within 6 months and involved an actual switch-over for a full working day.
+  evidence: DR drill reports with dates and switch-over logs
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  storage_scope: none
+  ambiguity: No paragraph references yet. Whether every entity type is bound, or only some.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  frequency:
+    events: []
+    text: every 6 months | critical information systems
+    covers: critical information systems
+    every:
+      amount: 6
+      unit: months
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI047
+  regulator: RBI
+  requirement: Conduct an information systems audit at least once a year, preferably before the statutory audit so the report is available to statutory auditors.
+  applies_to: RBI regulated entities under the cybersecurity framework directions (commercial banks, SFBs, payments banks, UCBs, NBFCs, AIFIs, CICs); scope per entity type to be confirmed
+  data_covered: All data
+  tested_at: entity
+  instrument: "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 (entity-wise); paragraphs to be confirmed"
+  test: Check the date of the latest IS audit is within 12 months and that it reached the statutory auditors.
+  evidence: IS audit report; audit committee minutes
+  relationship: stricter
+  dpdpa_obligation: OB-06
+  status: in_force
+  storage_scope: none
+  ambiguity: No paragraph references yet. Whether every entity type is bound, or only some.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  frequency:
+    events: []
+    text: every 12 months | IT systems
+    covers: IT systems
+    every:
+      amount: 12
+      unit: months
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company
+- id: RBI048
+  regulator: RBI
+  requirement: The Board (or the ITSC where delegated) must review and approve IT, cybersecurity, information asset, business continuity and IS audit policies at least once a year.
+  applies_to: RBI regulated entities under the cybersecurity framework directions (commercial banks, SFBs, payments banks, UCBs, NBFCs, AIFIs, CICs); scope per entity type to be confirmed
+  data_covered: All data
+  tested_at: entity
+  instrument: "RBI Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026 (entity-wise); paragraphs to be confirmed"
+  test: Check each named policy carries a Board or ITSC approval dated within the last 12 months.
+  evidence: Board / ITSC minutes; policy version history
+  relationship: stricter
+  dpdpa_obligation: OB-16
+  status: in_force
+  storage_scope: none
+  ambiguity: No paragraph references yet. Whether every entity type is bound, or only some.
+  overlays:
+    - banks
+    - nbfc_aa
+  dpdpa_ground: Not about collection
+  frequency:
+    events: []
+    text: every 12 months | IT, cybersecurity, information asset, business continuity and IS audit policies
+    covers: IT, cybersecurity, information asset, business continuity and IS audit policies
+    every:
+      amount: 12
+      unit: months
+  licences:
+    - rbi_commercial_bank
+    - rbi_small_finance_bank
+    - rbi_payments_bank
+    - rbi_urban_cooperative_bank
+    - rbi_nbfc_base
+    - rbi_nbfc_middle
+    - rbi_nbfc_upper
+    - rbi_nbfc_top
+    - rbi_aifi
+    - rbi_credit_information_company

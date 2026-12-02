@@ -1,0 +1,144 @@
+# Part F.1: statutory obligation library.
+# scope: activity = tested per processing activity; applies_when is judged against that activity and its flows.
+# scope: entity = tested once for the organisation; applies_when is judged against the whole register.
+# interpretation_note: a known grey area, shown every time the obligation is tested.
+# Systemic impact (Part I.2) is computed: an obligation not met for every applicable activity (2+).
+
+- id: OB-01
+  scope: activity
+  name: Notice
+  provision: "ss. 5(1), 5(2), 5(3); Rule 3"
+  paired_controls: [DP-T12, DP-T22]
+  evidence: Live notice text per collection point with version history and go-live date.
+  applies_when: { flow_type_in: ["1a", "1b"] }
+
+- id: OB-02
+  scope: activity
+  name: Consent validity
+  provision: "s. 6(1), 6(2), 6(10)"
+  paired_controls: [DP-T12]
+  evidence: Screen capture or API trace per collection point plus stored consent artefact showing notice version.
+  applies_when: { lawful_basis_in: [consent] }
+
+- id: OB-03
+  scope: activity
+  name: Consent withdrawal
+  provision: "s. 6(4) to 6(6); Rule 3(c)"
+  paired_controls: [DP-T13, DP-T11]
+  evidence: Withdrawal test record with downstream consequences and confirmation to the data principal.
+  applies_when: { lawful_basis_in: [consent] }
+
+- id: OB-04
+  scope: activity
+  name: Legitimate use basis
+  provision: "s. 7(a) to 7(i)"
+  interpretation_note: How far s. 7(a) ("voluntarily provided" for a specified purpose) stretches beyond the transaction itself is not settled. Record the reading adopted as an open question where it decides the basis.
+  paired_controls: [DP-T04, DP-T22]
+  evidence: Basis note per activity citing the sub-clause and the facts that satisfy it.
+  applies_when: { lawful_basis_in: [s7] }
+
+- id: OB-05
+  scope: activity
+  name: Accuracy and completeness
+  provision: "s. 8(3)(a), 8(3)(b); s. 12(2)"
+  paired_controls: [DP-T11]
+  evidence: Correction workflow record and a sampled correction carried downstream.
+  applies_when: { always: true }
+
+- id: OB-06
+  scope: entity
+  name: Security safeguards
+  provision: "s. 8(4), 8(5); Rule 6(1)(a) to 6(1)(g)"
+  paired_controls: [DP-T01, DP-T02, DP-T03, DP-T04, DP-T05, DP-T06, DP-T07, DP-T08, DP-T16, DP-T17, DP-T18, DP-T20]
+  evidence: Part E scores at or above target with configuration and log evidence.
+  applies_when: { always: true }
+
+- id: OB-07
+  scope: entity
+  name: Breach notification
+  provision: "s. 8(6); Rule 7(1), 7(2)"
+  paired_controls: [DP-T07, DP-T08, DP-T22]
+  evidence: Incident response plan, notification templates, tested or tabletop exercise record.
+  applies_when: { always: true }
+
+- id: OB-08
+  scope: activity
+  name: Erasure and retention
+  provision: "s. 8(7)(a), 8(7)(b), 8(8); Rule 8(1) to 8(3)"
+  paired_controls: [DP-T09, DP-T10, DP-T17]
+  evidence: Retention schedule per activity, deletion job configuration, one verified deletion case.
+  applies_when: { always: true }
+
+- id: OB-09
+  scope: entity
+  name: Data principal rights
+  provision: "ss. 11, 12, 13, 14; Rule 14(1) to 14(3)"
+  paired_controls: [DP-T11]
+  evidence: Request log with receipt and closure dates plus one sampled end-to-end case.
+  applies_when: { always: true }
+
+- id: OB-10
+  scope: entity
+  name: Grievance redressal
+  provision: "s. 8(10), s. 13; Rule 14"
+  paired_controls: [DP-T11]
+  evidence: Published grievance route, grievance log with response dates, escalation path.
+  applies_when: { always: true }
+
+- id: OB-11
+  scope: activity
+  name: Children's data and persons with disability with a lawful guardian
+  provision: "s. 9(1) to 9(5); Rule 10, Rule 11, Rule 12"
+  paired_controls: [DP-T19, DP-T04]
+  evidence: Age assurance configuration, parental consent mechanism, tracking off by default.
+  applies_when: { children: true }
+
+- id: OB-12
+  scope: activity
+  name: Processor engagement
+  provision: "s. 8(1), 8(2); Rule 6(1)(f)"
+  paired_controls: [DP-T15, DP-T02, DP-T14]
+  evidence: Executed contract per processor, clause map against Rule 6, vendor attestation.
+  applies_when: { flow_type_in: ["3a"] }
+
+- id: OB-13
+  scope: activity
+  name: Cross-border transfer
+  provision: "s. 16(1), 16(2); Rule 13(4), Rule 15"
+  interpretation_note: Check the current position on any countries notified as restricted under s. 16(1) and any sectoral localisation rule before recording a result.
+  paired_controls: [DP-T14, DP-T15]
+  evidence: Transfer inventory with destination, restriction test applied, residency configuration per system.
+  applies_when: { cross_border: true }
+
+- id: OB-14
+  scope: entity
+  name: Significant Data Fiduciary duties
+  provision: "s. 10(1), 10(2)(a) to (c); Rule 13"
+  interpretation_note: Applies on notification. Where notification is only expected, record that as an open question rather than testing as if notified.
+  paired_controls: [DP-T06, DP-T09, DP-T22]
+  evidence: Designation instrument, audit report with period and scope, DPIA with review date.
+  applies_when: { overlay_active: sdf }
+
+- id: OB-15
+  scope: entity
+  name: Consent manager
+  provision: "s. 6(7), 6(8), 6(9); Rule 4"
+  paired_controls: [DP-T12, DP-T13]
+  evidence: Consent manager registration evidence and consent artefact flow through it.
+  applies_when: { counterparty_role_in: [consent_manager] }
+
+- id: OB-16
+  scope: entity
+  name: Accountability and records
+  provision: "s. 8(4); Rule 6(1)(c)"
+  paired_controls: [DP-T22, DP-T07]
+  evidence: The register with dates and owners, and management review minutes signing it off.
+  applies_when: { always: true }
+
+- id: OB-17
+  scope: entity
+  name: Contact details for data principals' questions
+  provision: "s. 8(9); Rule 9"
+  paired_controls: [DP-T11]
+  evidence: Published business contact details of the DPO or designated person on the website or app, and in every notice and response.
+  applies_when: { always: true }

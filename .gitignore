@@ -1,0 +1,7 @@
+node_modules
+.next
+tsconfig.tsbuildinfo
+.DS_Store
+# Client data and evidence never go into git
+data/
+dpdpa-backups/

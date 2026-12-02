@@ -1,0 +1,56 @@
+# Part H.2: overlay modules. suggest_when is evaluated against the whole register to
+# propose activation at scoping; the engagement team confirms and pins activeOverlays.
+# target_overrides raise control targets on systems matching `scope`.
+
+- id: children
+  name: Children's data
+  suggest_when: { children: true }
+  target_overrides: []
+
+- id: sdf
+  name: Significant Data Fiduciary
+  suggest_when: { volume_at_least: ">1M" }   # heuristic only; notification is the real trigger
+  target_overrides: []
+
+- id: health
+  name: Health and clinical data
+  suggest_when: { data_category_in: [health] }
+  target_overrides:
+    - { controls: [DP-T04, DP-T07, DP-T10], target: 4, scope: { data_category_in: [health] } }
+
+- id: financial
+  name: Financial and payment data
+  suggest_when: { data_category_in: [financial] }
+  target_overrides: []
+
+- id: employee
+  name: Employee and candidate data
+  suggest_when: { principal_category_in: [employees, candidates, contractors] }
+  target_overrides:
+    - { controls: [DP-T05], target: 4, scope: { principal_category_in: [employees, candidates, contractors] } }
+
+- id: marketing
+  name: Marketing and behavioural tracking
+  suggest_when: { data_category_in: [behavioural] }
+  target_overrides: []
+
+- id: b2b
+  name: Business-to-business prospect data
+  suggest_when: { principal_category_in: [b2b_contacts, prospects] }
+  target_overrides: []
+
+- id: cross_border
+  name: Cross-border and group structure
+  suggest_when: { any_of: [{ cross_border: true }, { counterparty_role_in: [intra_group] }] }
+  target_overrides:
+    - { controls: [DP-T14], target: 4, scope: { cross_border: true } }
+
+- id: cctv
+  name: CCTV and physical access
+  suggest_when: { data_category_in: [biometric] }
+  target_overrides: []   # H.2 applies DP-T10/T17 to footage stores; no target raise stated
+
+- id: adm_ai
+  name: Automated decision-making and AI
+  suggest_when: { never: true }   # facts not in the register; set from the Part B questionnaire
+  target_overrides: []

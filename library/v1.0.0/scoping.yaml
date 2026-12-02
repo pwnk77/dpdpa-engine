@@ -1,0 +1,143 @@
+# Part B: scoping questionnaire. Asked in Phase 0, before discovery.
+# Every question is a fact checkable at scoping, not a judgment (H.3 step 1).
+# activates: overlay switched on when the condition holds.
+# flags: overlay marked "confirm in discovery" when the condition holds.
+
+questions:
+  - id: B01
+    text: Which sectors does the client operate in?
+    type: multi
+    options: [retail_ecommerce, banking_payments, insurance, securities, healthcare, education, telecom, gaming, logistics, saas_b2b, other]
+    required: true
+
+  - id: B02
+    text: Has the client been notified as a Significant Data Fiduciary?
+    type: single
+    options: ["yes", "no", "expected"]
+    required: true
+
+  - id: B03
+    text: Roughly how many individuals' personal data does the client hold, across all products and staff?
+    type: single
+    options: ["<1k", "1k-100k", "100k-1M", ">1M"]
+    required: true
+
+  - id: B04
+    text: Does any product or service accept users under 18, or can the client not rule this out?
+    type: single
+    options: ["yes", "no", "unknown"]
+    required: true
+
+  - id: B05
+    text: Does the client hold health, diagnostic, prescription or mental-health data about anyone?
+    type: single
+    options: ["yes", "no", "unknown"]
+    required: true
+
+  - id: B06
+    text: Does the client hold payment card, bank account, credit or other financial account data, directly or through a processor?
+    type: single
+    options: ["yes", "no", "unknown"]
+    required: true
+
+  - id: B07
+    text: Does the client have employees, contractors or job applicants in India?
+    type: single
+    options: ["yes", "no"]
+    required: true
+
+  - id: B08
+    text: Does the client use cookies, SDKs, pixels, ad platforms or profiling on its websites or apps?
+    type: single
+    options: ["yes", "no", "unknown"]
+    required: true
+
+  - id: B09
+    text: Does the client process contact details of people at other organisations (B2B sales, partners, events)?
+    type: single
+    options: ["yes", "no"]
+    required: true
+
+  - id: B10
+    text: Is any personal data stored, processed or accessed from outside India, including SaaS tools and vendor support access?
+    type: single
+    options: ["yes", "no", "unknown"]
+    required: true
+
+  - id: B11
+    text: Does the client share personal data with group entities?
+    type: single
+    options: ["yes_outside_india", "yes_india_only", "no"]
+    required: true
+
+  - id: B12
+    text: Does the client run CCTV, biometric attendance or biometric physical access?
+    type: single
+    options: ["yes", "no"]
+    required: true
+
+  - id: B13
+    text: Does the client use automated decisions or models (including AI tools) on personal data in ways that affect individuals, such as credit, hiring, pricing or eligibility?
+    type: single
+    options: ["yes", "no", "unknown"]
+    required: true
+
+  - id: B14
+    text: Does the client use, or plan to use, a registered consent manager?
+    type: single
+    options: ["yes", "no", "planned"]
+    required: true
+
+  - id: B15
+    text: Which functions exist in the organisation? (seeds the silo list for C.1)
+    type: multi
+    options: [hr, sales, marketing, customer_support, product_engineering, finance, legal_compliance, procurement, it_security, operations, other]
+    required: true
+
+  - id: B16
+    text: List the client's products, apps and business lines in scope.
+    type: text
+    required: true
+
+# Overlay activation. Conditions: { q: ID, in: [values] } or { q: ID, includes_any: [values] } for multi.
+# any_of allowed. "unknown" activates where Part H says the module applies unless ruled out.
+overlay_rules:
+  - overlay: children
+    activates: { q: B04, in: ["yes", "unknown"] }
+  - overlay: sdf
+    activates: { q: B02, in: ["yes"] }
+    flags: { any_of: [{ q: B02, in: ["expected"] }, { q: B03, in: [">1M"] }] }
+  - overlay: health
+    activates: { any_of: [{ q: B05, in: ["yes"] }, { q: B01, includes_any: [healthcare] }] }
+    flags: { q: B05, in: ["unknown"] }
+  - overlay: financial
+    activates: { any_of: [{ q: B06, in: ["yes"] }, { q: B01, includes_any: [banking_payments, insurance, securities] }] }
+    flags: { q: B06, in: ["unknown"] }
+  - overlay: employee
+    activates: { q: B07, in: ["yes"] }
+  - overlay: marketing
+    activates: { q: B08, in: ["yes"] }
+    flags: { q: B08, in: ["unknown"] }
+  - overlay: b2b
+    activates: { q: B09, in: ["yes"] }
+  - overlay: cross_border
+    activates: { any_of: [{ q: B10, in: ["yes"] }, { q: B11, in: ["yes_outside_india"] }] }
+    flags: { q: B10, in: ["unknown"] }
+  - overlay: cctv
+    activates: { q: B12, in: ["yes"] }
+  - overlay: adm_ai
+    activates: { q: B13, in: ["yes"] }
+    flags: { q: B13, in: ["unknown"] }
+
+# Follow-ups raised at scoping. These become items on the discovery plan, not overlays.
+follow_ups:
+  - when: { q: B01, includes_any: [education, gaming] }
+    note: Sector commonly reaches under-18 users. Confirm age range on every channel in discovery, whatever B04 says.
+  - when: { q: B01, includes_any: [banking_payments, insurance, securities] }
+    note: Sectoral regulator rules (RBI, IRDAI, SEBI) may impose localisation or retention beyond DPDPA. Record them as overlay conflicts (H.1).
+  - when: { q: B01, includes_any: [telecom] }
+    note: Telecom licence conditions and DoT directions may add obligations. Check before Phase 3.
+  - when: { q: B14, in: ["yes", "planned"] }
+    note: Map the consent manager as a counterparty (role consent_manager) so OB-15 applies.
+  - when: { q: B11, in: ["yes_outside_india", "yes_india_only"] }
+    note: Collect intra-group agreements for the contracts register (C.4 source 4).

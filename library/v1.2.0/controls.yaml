@@ -1,0 +1,156 @@
+# Part E.2: DP-T technical control library. Tested per system by the technical reviewer.
+# applies_when is evaluated against the system, the flows running on it and their activities.
+
+- id: DP-T01
+  name: Encryption at rest on every system holding personal data
+  outcome: "s. 8(5) reasonable safeguards; Rule 6"
+  test: Inspect storage configuration per system; confirm encryption, algorithm family and key custodian; check database, object store, snapshot and backup tiers separately.
+  evidence: Dated configuration export or console screenshot per system naming the storage resource and key owner.
+  applies_when: { always: true }
+
+- id: DP-T02
+  name: Encryption in transit for every personal data channel
+  outcome: "s. 8(5); processor contract (s. 8(2))"
+  test: Inspect TLS termination and minimum version; test outbound integrations and file transfer channels; identify plaintext channels including email and messaging groups.
+  evidence: TLS configuration export plus a channel inventory showing every transfer path and its protection status.
+  applies_when: { always: true }
+
+- id: DP-T03
+  name: Key management and separation of duties
+  outcome: "s. 8(5); breach containment"
+  test: Identify who can read keys, where stored, rotation interval and revocation path; confirm key custodian is not the system administrator.
+  evidence: Key management policy, key store access listing and rotation record.
+  applies_when: { always: true }
+
+- id: DP-T04
+  name: Role-based least-privilege access to personal data
+  outcome: "s. 8(5); purpose limitation"
+  test: Sample five users per system; compare entitlements to stated role and purpose; look for broad built-in roles and shared accounts.
+  evidence: Entitlement export with role mapping plus the reviewed access listing for the period.
+  applies_when: { always: true }
+
+- id: DP-T05
+  name: Joiner-mover-leaver execution on personal data systems
+  outcome: "s. 8(5); unauthorised access"
+  test: Sample leavers from the last two quarters; confirm removal or disablement; check residual mailbox, drive or application access.
+  evidence: Leaver ticket closures matched to access listings, or an automated deprovisioning log.
+  applies_when: { always: true }
+
+- id: DP-T06
+  name: MFA on remote and privileged access
+  outcome: "s. 8(5) reasonable safeguards"
+  test: Confirm MFA enforced by policy for remote, admin and vendor access; check break-glass accounts.
+  evidence: Identity provider policy configuration showing enforcement scope and the break-glass register.
+  applies_when: { always: true }
+
+- id: DP-T07
+  name: Audit logging and log protection
+  outcome: "s. 8(5); Rule 6 logging; breach investigation"
+  test: Confirm log coverage for read, write, export, deletion and permission change; logs shipped off-host and tamper-evident; retention exceeds the longest detection window.
+  evidence: Log configuration export, sample extract showing the five event types, and the retention setting.
+  applies_when: { always: true }
+
+- id: DP-T08
+  name: Breach detection and alerting
+  outcome: "s. 8(6); incident reporting duty"
+  test: Map monitoring rules to personal data stores; confirm alerts on bulk export, mass deletion and privilege escalation; walk one alert to a ticket.
+  evidence: Alert rule inventory, one alert-to-ticket record, and the escalation document.
+  applies_when: { always: true }
+
+- id: DP-T09
+  name: Retention automation and deletion job
+  outcome: "s. 8(7); Rule 8"
+  test: Per activity confirm configured retention and an automated job or documented manual process; verify last run and coverage of backups, caches, indexes and analytics replicas.
+  evidence: Retention configuration per system, last deletion run report, storage-tier coverage map.
+  applies_when: { always: true }
+
+- id: DP-T10
+  name: Deletion and anonymisation verification
+  outcome: "s. 8(7); erasure on withdrawal"
+  test: Take one completed deletion case; confirm removal from primary, replicas, indexes and backups per schedule; confirm the log entry.
+  evidence: Before-and-after record evidence for the sampled case plus the deletion log extract.
+  applies_when: { always: true }
+
+- id: DP-T11
+  name: Data principal request execution capability
+  outcome: "ss. 11 to 13; Rule 14"
+  test: Take one real or simulated request; time locating, compiling and disclosing or erasing the person's data across every system including unstructured and vendor-held data.
+  evidence: Timed walkthrough record naming each system touched and elapsed time.
+  applies_when: { always: true }
+
+- id: DP-T12
+  name: Consent artefact integrity
+  outcome: "ss. 5, 6, 6(4) to 6(6); Rule 3"
+  test: Trace one consent from collection screen to stored artefact; confirm what was shown, when, notice version, and that withdrawal is recorded with the same integrity.
+  evidence: Consent record extract with notice version, timestamp, channel and withdrawal record path.
+  applies_when: { lawful_basis_in: [consent] }
+
+- id: DP-T13
+  name: Consent withdrawal propagation
+  outcome: "s. 6(6); s. 8(1)"
+  test: Withdraw consent in a test or real case; confirm processing stops across systems and processors and the data principal is told.
+  evidence: Withdrawal test record showing the downstream stop across each linked system.
+  applies_when: { lawful_basis_in: [consent] }
+
+- id: DP-T14
+  name: Data residency and cross-border transfer enforcement
+  outcome: "s. 16; Rule 13(4), Rule 15; sectoral localisation"
+  test: Confirm configured region per store and processor; identify replication, support access, backup or analytics sync moving data out of region.
+  evidence: Region configuration per system plus a replication and support-access map.
+  applies_when: { cross_border: true }
+
+- id: DP-T15
+  name: Vendor and processor technical assurance
+  outcome: "s. 8(2); processor contract"
+  test: For each processor holding personal data, obtain the current attestation; read scope and exceptions, not the summary page.
+  evidence: The report itself with period, scope statement and exception list.
+  applies_when: { has_vendor: true }
+
+- id: DP-T16
+  name: Security configuration baseline and vulnerability management
+  outcome: "s. 8(5) reasonable safeguards"
+  test: Confirm a documented baseline and remediation service levels by severity; check open critical and high findings and their age.
+  evidence: Open vulnerability listing with ages and the baseline or hardening standard.
+  applies_when: { always: true }
+
+- id: DP-T17
+  name: Backup protection and restoration
+  outcome: "s. 8(5); availability"
+  test: Confirm backups encrypted, access-controlled and in deletion scope; confirm a restoration test in the last period.
+  evidence: Backup configuration, last restoration test record, retention and erasure inclusion statement.
+  applies_when: { always: true }
+
+- id: DP-T18
+  name: Test and development data protection
+  outcome: "s. 8(5); purpose limitation"
+  test: Check whether production personal data is copied to non-production; if so confirm masking or synthetic generation and access.
+  evidence: Environment inventory with data-source statement plus masking configuration.
+  applies_when: { always: true }
+
+- id: DP-T19
+  name: Children's data safeguards
+  outcome: "s. 9; Rule 10, Rule 12"
+  test: Confirm age assurance or verifiable parental consent mechanics; confirm tracking and targeted advertising to children are off by default.
+  evidence: Configuration evidence for age gating and tracking defaults with the flow and system they apply to.
+  applies_when: { children: true }
+
+- id: DP-T20
+  name: Data loss prevention and exfiltration control
+  outcome: "s. 8(5); unauthorised disclosure"
+  test: Confirm controls on bulk export, removable media, external email and personal cloud; test one bulk export.
+  evidence: DLP policy configuration plus one test result record.
+  applies_when: { always: true }
+
+- id: DP-T21
+  name: Secure development and change control on personal data systems
+  outcome: "s. 8(5); DPIA input"
+  test: Confirm changes affecting collection or flows pass a data-protection review and the record is retrievable.
+  evidence: Two sampled change records showing the question set and answers.
+  applies_when: { always: true }
+
+- id: DP-T22
+  name: Data mapping automation and drift detection
+  outcome: "s. 8(4); ongoing compliance"
+  test: Confirm technical discovery or manual refresh; confirm the refresh date against the register.
+  evidence: Discovery tool report or manual refresh record with date of last reconciliation.
+  applies_when: { always: true }

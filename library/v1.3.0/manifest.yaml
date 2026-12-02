@@ -1,0 +1,18 @@
+version: "1.3.0"
+source_revision: "2026-12-02"
+basis: "DPDP Act 2023; DPDP Rules 2025"
+notes: >
+  Library pinned per engagement (Part L.3). Never edited in place during a live
+  engagement; issue a new version folder instead.
+
+# Part E.2 note: target by risk tier. Overlays may raise targets (overlays.yaml).
+targets:
+  high_risk_categories: [financial, health, biometric, government_id]
+  high_risk_includes_children: true
+  high_risk:
+    controls: [DP-T01, DP-T02, DP-T03, DP-T04, DP-T05, DP-T06, DP-T07, DP-T08, DP-T09, DP-T10, DP-T11, DP-T12, DP-T13]
+    target: 3
+  baseline:
+    core_controls: [DP-T01, DP-T02, DP-T04, DP-T07, DP-T09]
+    core_target: 3
+    other_target: 2
