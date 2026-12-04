@@ -122,16 +122,39 @@ export default async function Workspace({ params, searchParams }: { params: Prom
     <>
       <p className="small"><a href="/assess">← Assessment</a></p>
       <h1>{subject.name}{id !== ENTITY && <span className="muted" style={{ fontWeight: 400 }}> · {id}</span>}</h1>
-      <div className="panel small" style={{ marginBottom: 14 }}>
-        {id === ENTITY && <>Duties run once for {e.client} as a whole. Everything recorded here covers every activity and system.</>}
-        {act && facts && <>
-          <strong>Lawful basis:</strong> {basisLabel(act.lawfulBasis)} · <strong>Data principals:</strong> {act.dataPrincipalCategories.join(", ") || "—"} · <strong>Owner:</strong> {act.owner || "—"}
-          <div style={{ marginTop: 4 }}><strong>Flows:</strong> {facts.flows.length ? facts.flows.map((f, n) => <span key={f.id}>{n > 0 && "; "}<a href={`/register/flow/${f.id}`}>{f.name ?? f.id}</a></span>) : "none yet"} · <strong>Data:</strong> {facts.dataCategories.join(", ") || "—"} · <strong>Systems:</strong> {facts.systems.join(", ") || "—"}</div>
-        </>}
-        {sys && <>
-          <strong>Holds:</strong> {sys.dataClassification?.join(", ") || "not confirmed"} · <strong>Regions:</strong> primary {sys.hostingRegion ?? "—"}, backup {sys.backupRegion ?? "—"}, replicas {sys.replicaRegions?.join(", ") || "—"} · <strong>Used by:</strong> {reg.flows.filter((f) => f.systems.includes(id)).map((f) => f.name ?? f.id).join("; ") || "no flows"}
-        </>}
-        <div style={{ marginTop: 6 }}><strong>{recorded} of {items.length}</strong> tests recorded · {gaps} gap{gaps === 1 ? "" : "s"}{sys && role !== "technical_reviewer" && " · this page is recorded by the technical reviewer"}</div>
+      <div className="panel subject-head">
+        <div className="facts">
+          {id === ENTITY && (
+            <div className="wide"><span className="k">Scope</span><span className="v">Duties run once for {e.client} as a whole. Everything recorded here covers every activity and system.</span></div>
+          )}
+          {act && facts && (<>
+            <div><span className="k">Lawful basis</span><span className="v">{basisLabel(act.lawfulBasis)}</span></div>
+            <div><span className="k">Data principals</span><span className="v">{act.dataPrincipalCategories.join(", ") || "—"}</span></div>
+            <div><span className="k">Owner</span><span className="v">{act.owner || "—"}</span></div>
+            <div><span className="k">Systems</span><span className="v">{facts.systems.join(", ") || "—"}</span></div>
+            <div><span className="k">Data, from its flows</span><span className="v">{facts.dataCategories.join(", ") || "—"}</span></div>
+            <div className="wide">
+              <span className="k">Flows</span>
+              <span className="v">{facts.flows.length ? facts.flows.map((f, n) => <span key={f.id}>{n > 0 && "; "}<a href={`/register/flow/${f.id}`}>{f.name ?? f.id}</a></span>) : "none yet"}</span>
+            </div>
+          </>)}
+          {sys && (<>
+            <div><span className="k">Holds</span><span className="v">{sys.dataClassification?.join(", ") || "not confirmed"}</span></div>
+            <div><span className="k">Regions</span><span className="v">primary {sys.hostingRegion ?? "—"}, backup {sys.backupRegion ?? "—"}, replicas {sys.replicaRegions?.join(", ") || "—"}</span></div>
+            <div className="wide">
+              <span className="k">Used by</span>
+              <span className="v">{reg.flows.filter((f) => f.systems.includes(id)).map((f) => f.name ?? f.id).join("; ") || "no flows"}</span>
+            </div>
+          </>)}
+        </div>
+        <div className="subject-meter">
+          <div>
+            <span className="n">{recorded}<span className="of">/{items.length}</span></span>
+            <span className="l">tests recorded</span>
+          </div>
+          <div className="bar" aria-hidden="true"><div style={{ width: `${items.length ? Math.round((recorded / items.length) * 100) : 0}%` }} className={recorded === items.length && items.length > 0 ? "full" : ""} /></div>
+          <div className="small muted">{gaps} gap{gaps === 1 ? "" : "s"}{sys && role !== "technical_reviewer" ? "; the technical reviewer records here" : ""}</div>
+        </div>
       </div>
       {sp.error && <div className="notice error">{sp.error}</div>}
 
